@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohamed Mostafa</title>
+  <meta name="description" content="Mohamed Mostafa — Machine Learning Engineer working on self-supervised learning, probabilistic modeling, and reliable AI for biodiversity.">
+  <meta name="author" content="Mohamed Mostafa">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamed Mostafa — Machine Learning Engineer">
+  <meta property="og:description" content="Self-supervised learning, probabilistic modeling, and reliable AI for biodiversity.">
+  <meta property="og:image" content="https://mo-moustafa.github.io/portfolio/images/profile.png">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Runs before first paint: restore theme, decide whether the boot animation will play.
+       If script.js never takes over, the full transcript is revealed after 3 s. */
+    (function (d) {
+      var h = d.documentElement, themes = ['midnight', 'amber', 'paper'];
+      h.classList.add('js');
+      try {
+        var t = localStorage.getItem('mm-term-theme');
+        if (themes.indexOf(t) > -1) h.setAttribute('data-theme', t);
+        if (localStorage.getItem('mm-term-crt') === '1') h.classList.add('crt');
+      } catch (e) {}
+      var still = /[?&]instant\b/.test(location.search) ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!still) {
+        h.classList.add('js-boot');
+        setTimeout(function () { if (!window.__termBoot) h.classList.remove('js-boot'); }, 3000);
+      }
+    })(document);
+  </script>
+</head>
+<body>
+  <a class="skip-link js-only" href="#cmd">Skip to command prompt</a>
+
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="duo-midnight" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.06 0.29 0.62 0.86"/>
+        <feFuncG type="table" tableValues="0.08 0.35 0.84 0.98"/>
+        <feFuncB type="table" tableValues="0.20 0.72 0.83 0.93"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="duo-amber" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.10 0.62 1.00 1.00"/>
+        <feFuncG type="table" tableValues="0.05 0.33 0.71 0.90"/>
+        <feFuncB type="table" tableValues="0.01 0.05 0.28 0.66"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="duo-paper" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.09 0.20 0.62 0.97"/>
+        <feFuncG type="table" tableValues="0.12 0.33 0.66 0.95"/>
+        <feFuncB type="table" tableValues="0.19 0.52 0.70 0.90"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <div class="desk" aria-hidden="true"></div>
+
+  <div class="window" id="window">
+    <div class="titlebar">
+      <div class="lights">
+        <button type="button" class="light light-close" data-action="exit" aria-label="Close window (easter egg)" title="close"></button>
+        <span class="light light-min" aria-hidden="true"></span>
+        <button type="button" class="light light-max" data-action="maximize" aria-label="Toggle full-window mode" aria-pressed="false" title="zoom"></button>
+      </div>
+      <p class="title"><span class="title-main">mohamed@guelph: ~</span><span class="title-dims" id="dims" aria-hidden="true"></span></p>
+      <div class="bar-tools">
+        <button type="button" class="tool" data-action="crt" aria-pressed="false" title="Toggle CRT scanlines"><span aria-hidden="true">▤</span><span class="tool-label">crt</span></button>
+        <button type="button" class="tool" data-action="theme" title="Cycle colour theme"><span aria-hidden="true">◐</span><span class="tool-label" id="themeLabel">midnight</span></button>
+      </div>
+    </div>
+
+    <main class="screen" id="screen" tabindex="-1" aria-label="Terminal session">
+      <noscript><p class="motd">JavaScript is off, so here is the whole session, pre-rendered.</p></noscript>
+      <p class="motd js-only" id="motd"><span id="lastLogin">Last login on ttys000</span></p>
+
+      <!-- 1 · neofetch -->
+      <section class="blk" aria-labelledby="name">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">neofetch</kbd></p>
+        <div class="out" data-out="neofetch">
+          <div class="nf">
+            <figure class="portrait" id="portrait">
+              <div class="portrait-photo">
+                <img src="../../images/profile.png" width="300" height="338" alt="Portrait of Mohamed Mostafa" decoding="async">
+              </div>
+              <pre class="ascii" aria-hidden="true"></pre>
+            </figure>
+            <div class="nf-info">
+              <p class="nf-host"><span class="c-user">mohamed</span><span class="c-dim">@</span><span class="c-host">guelph</span></p>
+              <h1 id="name">Mohamed Mostafa</h1>
+              <p class="nf-role">Machine Learning Engineer</p>
+              <p class="nf-rule" aria-hidden="true"></p>
+              <dl class="kv">
+                <div><dt>Now</dt><dd>Full Stack ML Engineer @ University of Guelph</dd></div>
+                <div><dt>Education</dt><dd>MASc Engineering + AI · University of Guelph &amp; Vector Institute</dd></div>
+                <div><dt>Focus</dt><dd>self-supervised learning · probabilistic modeling · reliable AI for biodiversity</dd></div>
+                <div><dt>Location</dt><dd>Guelph, Ontario</dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:mmosta03@uoguelph.ca">mmosta03@uoguelph.ca</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/mohamed-moustafa2774" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohamed-moustafa2774</a></dd></div>
+                <div><dt>GitHub</dt><dd><a href="https://github.com/Mo-Moustafa" target="_blank" rel="noopener noreferrer">github.com/Mo-Moustafa</a></dd></div>
+              </dl>
+              <p class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · about -->
+      <section class="blk" aria-labelledby="h-about">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat about.txt</kbd></p>
+        <div class="out prose" data-out="about">
+          <h2 class="sr-only" id="h-about">About</h2>
+          <p class="lead">I build machine learning systems that are accurate <em>and</em> know when they might be wrong.</p>
+          <p>My MASc in Engineering&nbsp;+&nbsp;AI at the University of Guelph and the Vector Institute, advised by Prof.&nbsp;<a href="https://www.gwtaylor.ca/" target="_blank" rel="noopener noreferrer">Graham Taylor</a>, focused on calibrated, open-set taxonomic classification of DNA barcodes with self-supervised foundation models.</p>
+          <p>I currently work as a Full Stack ML Engineer at the University of Guelph.</p>
+        </div>
+      </section>
+
+      <!-- 3 · ls projects -->
+      <section class="blk" aria-labelledby="h-projects">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">ls projects/</kbd></p>
+        <div class="out" data-out="ls-projects">
+          <h2 class="sr-only" id="h-projects">Projects</h2>
+          <ul class="ls">
+            <li><a class="file star" href="#protax-ssl" data-run="cat projects/protax-ssl.md">protax-ssl.md</a><span class="ls-note">Master's thesis · Vector Institute</span></li>
+            <li><a class="file" href="#dense-captions" data-run="cat projects/dense-captions.md">dense-captions.md</a><span class="ls-note">Dense Caption Generation and Label-Free Evaluation</span></li>
+            <li><a class="file" href="#arthropod-seg" data-run="cat projects/arthropod-seg.md">arthropod-seg.md</a><span class="ls-note">Small Arthropod Instance Segmentation</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 · PROTAX-SSL -->
+      <section class="blk" aria-labelledby="protax-title">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat projects/protax-ssl.md</kbd></p>
+        <div class="out" data-out="protax">
+          <article class="proj featured" id="protax-ssl">
+            <p class="badge" aria-hidden="true">★ featured</p>
+            <header class="proj-head">
+              <h3 id="protax-title"><span class="md-hash" aria-hidden="true"># </span><a href="https://github.com/Mo-Moustafa/PROTAX-SSL" target="_blank" rel="noopener noreferrer">PROTAX-SSL</a></h3>
+              <p class="meta">Master's thesis · Vector Institute</p>
+            </header>
+            <p class="subtitle">Probabilistic taxonomic classification with self-supervised representations</p>
+            <div class="prose">
+              <p>Identifying species from DNA barcodes is central to biodiversity monitoring, but reference databases are incomplete and many specimens belong to species that have never been described.</p>
+              <p>PROTAX-SSL couples self-supervised DNA barcode foundation models (Transformer-based <span class="c-code">BarcodeBERT</span> and state-space <span class="c-code">BarcodeMamba</span>) with PROTAX, a hierarchical probabilistic classifier, so every prediction follows the taxonomy, comes with a calibrated probability, and can flag a specimen as an unknown species.</p>
+            </div>
+            <h4 class="sub-h"><span aria-hidden="true">## </span>Highlights</h4>
+            <ul class="hl">
+              <li><span class="hl-k" aria-hidden="true">calibrated</span><span class="hl-v">Corrects the overconfidence of the underlying foundation models, producing probabilities that track empirical accuracy.</span></li>
+              <li><span class="hl-k" aria-hidden="true">+3.1&nbsp;pp</span><span class="hl-v">Combines complementary embedding spaces, improving species-level accuracy by <strong class="n">3.1&nbsp;pp</strong> over the strongest standalone model.</span></li>
+              <li><span class="hl-k" aria-hidden="true">99.9%</span><span class="hl-v">Detects unknown species with <strong class="n">99.9%</strong> accuracy on a fungal benchmark, up from <span class="n2">85.5%</span> for PROTAX-GPU.
+                <span class="meter" aria-hidden="true"><span class="m-row"><span class="m-l">PROTAX-SSL</span><span class="m-bar" data-v="99.9"><span class="m-f">███████████████████▉</span><span class="m-e"></span></span><span class="m-n">99.9%</span></span><span class="m-row m-base"><span class="m-l">PROTAX-GPU</span><span class="m-bar" data-v="85.5"><span class="m-f">█████████████████</span><span class="m-e">░░░</span></span><span class="m-n">85.5%</span></span></span></span></li>
+              <li><span class="hl-k" aria-hidden="true">117×</span><span class="hl-v">Achieved a <strong class="n">117×</strong> training speedup on Vector's Killarney HPC cluster using CUDA C++ and JAX/XLA, released as <span class="c-code">PROTAX-GPU.V2</span>.</span></li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>JAX</li><li>CUDA C++</li><li>PyTorch</li><li>Self-supervised learning</li><li>Uncertainty calibration</li><li>SLURM HPC</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5 · other projects -->
+      <section class="blk" aria-label="More projects">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat projects/{dense-captions,arthropod-seg}.md</kbd></p>
+        <div class="out" data-out="projects-more">
+          <article class="proj" id="dense-captions" data-out="dense">
+            <h3><span class="md-hash" aria-hidden="true"># </span>Dense Caption Generation and Label-Free Evaluation</h3>
+            <p>Generated fine-grained captions for biodiversity imagery with <span class="c-code">Microsoft Florence</span> to support a RAG pipeline for biodiversity documentation, and built a framework that uses VLMs (<span class="c-code">GPT-4o</span>, <span class="c-code">Molmo-72B</span>) to assess caption quality without human-annotated reference captions.</p>
+          </article>
+          <article class="proj" id="arthropod-seg" data-out="arthropod">
+            <h3><span class="md-hash" aria-hidden="true"># </span>Small Arthropod Instance Segmentation</h3>
+            <p>Isolated individual arthropods in high-resolution LIFEPLAN imagery for downstream taxonomic classification by fine-tuning <span class="c-code">YOLOv11</span> and evaluating <span class="c-code">SAM2</span> with zero-shot, centroid-prompted, and Florence-2-grounded segmentation.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 · experience -->
+      <section class="blk" aria-labelledby="h-experience">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat experience.log</kbd></p>
+        <div class="out" data-out="experience">
+          <h2 class="sr-only" id="h-experience">Experience</h2>
+          <ol class="log">
+            <li class="job">
+              <p class="job-when"><time>Sep 2026 – Dec 2026</time></p>
+              <div class="job-body">
+                <h3 class="job-role">Full Stack ML Engineer <span class="org">· University of Guelph</span></h3>
+                <ul class="tree">
+                  <li>Building an end-to-end ML application spanning models, backend services, databases, authentication, and frontend.</li>
+                  <li>Fine-tuning LLMs with PyTorch and Hugging Face, and integrating AI agents with LangChain.</li>
+                  <li>Developing FastAPI services and React + Vite interfaces backed by Firebase Auth, Firestore, and PostgreSQL with pgvector.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="job">
+              <p class="job-when"><time>Oct 2023 – Jul 2024</time></p>
+              <div class="job-body">
+                <h3 class="job-role">Applied Machine Learning Engineer <span class="org">· <a href="https://www.botitapp.com/" target="_blank" rel="noopener noreferrer">Botit</a></span></h3>
+                <ul class="tree">
+                  <li>Built a hybrid retrieval pipeline (BM25 + S-BERT + cross-encoder) for e-commerce search, raising semantic search accuracy from <strong class="n">53% to 86%</strong> over the GloVe baseline.
+                    <span class="meter" aria-hidden="true"><span class="m-row m-base"><span class="m-l">GloVe</span><span class="m-bar" data-v="53"><span class="m-f">██████████▌</span><span class="m-e">░░░░░░░░░</span></span><span class="m-n">53%</span></span><span class="m-row"><span class="m-l">hybrid</span><span class="m-bar" data-v="86"><span class="m-f">█████████████████▏</span><span class="m-e">░░</span></span><span class="m-n">86%</span></span></span></li>
+                  <li>Fine-tuned S-BERT on <strong class="n2">1M</strong> domain pairs with custom loss functions to capture Anglo-Arabic terms, reducing ranking loss by <strong class="n">37%</strong>.</li>
+                  <li>Designed low-latency embedding-based retrieval with n-gram weighted autocorrection.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 7 · education -->
+      <section class="blk" aria-labelledby="h-education">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat education.txt</kbd></p>
+        <div class="out" data-out="education">
+          <h2 class="sr-only" id="h-education">Education</h2>
+          <ul class="rows">
+            <li>
+              <p class="row-line"><span class="row-title">MASc in Engineering + AI (CSAI)</span><span class="leader" aria-hidden="true"></span><span class="row-date">2024 – 2026</span></p>
+              <p class="row-sub">University of Guelph &amp; Vector Institute · <span class="n">GPA 96/100</span></p>
+            </li>
+            <li>
+              <p class="row-line"><span class="row-title">Bachelor's in Systems and Biomedical Engineering</span><span class="leader" aria-hidden="true"></span><span class="row-date">2019 – 2024</span></p>
+              <p class="row-sub">Cairo University · <span class="n">GPA 3.8/4</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8 · skills -->
+      <section class="blk" aria-labelledby="h-skills">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">skills --all</kbd></p>
+        <div class="out" data-out="skills">
+          <h2 class="sr-only" id="h-skills">Skills</h2>
+          <dl class="skills">
+            <div>
+              <dt>Machine Learning</dt>
+              <dd><ul class="toks"><li>PyTorch</li><li>Hugging Face</li><li>JAX</li><li>W&amp;B</li><li>LangChain</li><li>Google ADK</li><li>LLMs</li><li>VLMs</li><li>NLP</li><li>computer vision</li><li>semantic search</li><li>self-supervised learning</li><li>probabilistic modeling</li><li>uncertainty calibration</li></ul></dd>
+            </div>
+            <div>
+              <dt>Software</dt>
+              <dd><ul class="toks"><li>C</li><li>C++</li><li>Java</li><li>Git</li><li>OOP</li><li>algorithms &amp; data structures</li><li>Qt</li><li>SLURM HPC</li></ul></dd>
+            </div>
+            <div>
+              <dt>Web</dt>
+              <dd><ul class="toks"><li>FastAPI</li><li>React</li><li>Vite</li><li>PostgreSQL</li><li>pgvector</li><li>Firestore</li><li>JavaScript</li><li>HTML/CSS</li></ul></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 9 · honours -->
+      <section class="blk" aria-labelledby="h-honours">
+        <p class="cmdline"><span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span> <kbd class="cmd">cat honours.txt</kbd></p>
+        <div class="out" data-out="honours">
+          <h2 class="sr-only" id="h-honours">Honours &amp; Affiliations</h2>
+          <ul class="rows honours">
+            <li><p class="row-line"><span class="row-title"><span class="star-g" aria-hidden="true">★ </span><a href="https://intermath.ai/" target="_blank" rel="noopener noreferrer">INTER-MATH-AI</a> Scholarship</span><span class="leader" aria-hidden="true"></span><span class="row-date">2024 – 2026</span></p></li>
+            <li><p class="row-line"><span class="row-title"><span class="star-g" aria-hidden="true">★ </span><a href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer">Vector Institute</a> Research Grant</span><span class="leader" aria-hidden="true"></span><span class="row-date">2024 – 2026</span></p></li>
+            <li><p class="row-line"><span class="row-title"><span class="star-g" aria-hidden="true">★ </span>NASA Space Apps Challenge, <a href="https://github.com/michaelhany510/space-super-hero" target="_blank" rel="noopener noreferrer">People's Choice Award</a></span></p></li>
+          </ul>
+          <h3 class="sub-h"><span aria-hidden="true">## </span>Research affiliations</h3>
+          <ul class="affil">
+            <li>University of Guelph Machine Learning Research Group</li>
+            <li><a href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer">Vector Institute</a></li>
+            <li><a href="https://www.biodiversityai.org/home" target="_blank" rel="noopener noreferrer">AI and Biodiversity Change Global Center</a></li>
+            <li><a href="https://biodiversitygenomics.net/research/bioscan/" target="_blank" rel="noopener noreferrer">BIOSCAN</a></li>
+            <li><a href="https://www.helsinki.fi/en/projects/lifeplan" target="_blank" rel="noopener noreferrer">LIFEPLAN</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="live" id="live" role="log" aria-live="off" aria-label="Command output"></div>
+
+      <form class="prompt js-only" id="prompt" autocomplete="off" hidden>
+        <span class="ps1" aria-hidden="true"><span class="ps1-uh"><span class="c-user">mohamed</span>@<span class="c-host">guelph</span>:</span><span class="c-path">~</span><span class="c-sigil">$</span></span>
+        <span class="field">
+          <span class="mirror" aria-hidden="true"><span class="m-pre"></span><span class="cur"> </span><span class="m-post"></span></span>
+          <input id="cmd" name="cmd" type="text" aria-label="Type a command, for example help" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        </span>
+      </form>
+    </main>
+
+    <nav class="dock js-only" id="dock" aria-label="Quick commands">
+      <div class="dock-boot" id="dockBoot">
+        <span class="boot-meter" aria-hidden="true"><span class="boot-fill" id="bootFill"></span></span>
+        <span class="boot-text" id="bootText">booting session…</span>
+        <button type="button" class="skip" id="skip">Skip <span aria-hidden="true">▸</span></button>
+      </div>
+      <ul class="chips" id="chips" hidden>
+        <li><button type="button" data-run="help">help</button></li>
+        <li><button type="button" data-run="about">about</button></li>
+        <li><button type="button" data-run="projects">projects</button></li>
+        <li><button type="button" data-run="experience">experience</button></li>
+        <li><button type="button" data-run="education">education</button></li>
+        <li><button type="button" data-run="skills">skills</button></li>
+        <li><button type="button" data-run="honours">honours</button></li>
+        <li><button type="button" data-run="contact">contact</button></li>
+        <li><button type="button" data-run="neofetch">neofetch</button></li>
+        <li><button type="button" data-run="theme">theme</button></li>
+        <li><button type="button" data-run="clear">clear</button></li>
+      </ul>
+    </nav>
+
+    <footer class="status">
+      <p class="st-left"><span class="st-seg st-mode" aria-hidden="true">mm</span><span class="st-seg st-win" aria-hidden="true">0:zsh*</span></p>
+      <p class="st-right"><span class="st-copy">© 2026 Mohamed Mostafa</span><span class="st-clock" id="clock" aria-hidden="true"></span></p>
+    </footer>
+
+    <div class="fx" aria-hidden="true"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
