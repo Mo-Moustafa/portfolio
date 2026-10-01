@@ -3,173 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mohamed Mostafa</title>
-  <meta name="description" content="Mohamed Mostafa — Machine Learning Engineer working on self-supervised learning, probabilistic modeling, and reliable AI for biodiversity.">
-  <meta name="author" content="Mohamed Mostafa">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Mohamed Mostafa — Machine Learning Engineer">
-  <meta property="og:description" content="Self-supervised learning, probabilistic modeling, and reliable AI for biodiversity.">
-  <meta property="og:image" content="https://mo-moustafa.github.io/portfolio/images/profile.png">
+  <title>Design Options</title>
+  <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --text: #1c1d1f;
+      --muted: #62666d;
+      --rule: #e2e2df;
+      --accent: #2e5d94;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --card: #191a1d;
+        --text: #e6e6e8;
+        --muted: #9a9ea6;
+        --rule: #2a2c30;
+        --accent: #8db3e6;
+        color-scheme: dark;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 76rem;
+      padding: 3.5rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    .lede { margin: 0.5rem 0 2.5rem; color: var(--muted); max-width: 40rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35);
+    }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      border-bottom: 1px solid var(--rule);
+      background: var(--rule);
+    }
+    .body { padding: 1rem 1.15rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .name { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; font-size: 1.1rem; }
+    .num { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .badge {
+      margin-left: auto;
+      padding: 0.05rem 0.55rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .desc { margin: 0.4rem 0 0.9rem; color: var(--muted); font-size: 0.95rem; }
+    .open { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <header class="intro">
-    <div class="intro-top">
-      <div class="avatar">
-        <img src="images/profile.png" width="300" height="338" alt="Portrait of Mohamed Mostafa">
-      </div>
-      <div>
-        <h1>Mohamed Mostafa</h1>
-        <p class="role">Machine Learning Engineer</p>
-      </div>
-    </div>
-    <p class="bio">
-      I build machine learning systems that are accurate <em>and</em> know when they might be wrong.
-      My MASc in Engineering&nbsp;+&nbsp;AI at the University of Guelph and the Vector Institute,
-      advised by Prof. <a href="https://www.gwtaylor.ca/" target="_blank" rel="noopener noreferrer">Graham Taylor</a>, focused on calibrated,
-      open-set taxonomic classification of DNA barcodes with self-supervised foundation models.
-      I currently work as a Full Stack ML Engineer at the University of Guelph.
-    </p>
-    <nav class="links" aria-label="Contact">
-      <a href="mailto:mmosta03@uoguelph.ca">Email</a>
-      <a href="https://linkedin.com/in/mohamed-moustafa2774" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/Mo-Moustafa" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <span class="location">Guelph, Ontario</span>
-    </nav>
-  </header>
+  <h1>Design options</h1>
+  <p class="lede">Five takes on the same content. Open each one, try it on your phone too, and pick the one to keep. The chosen design becomes the homepage and this folder gets removed.</p>
 
-  <main>
-    <section aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-
-      <article class="entry featured">
-        <div class="entry-head">
-          <h3><a href="https://github.com/Mo-Moustafa/PROTAX-SSL" target="_blank" rel="noopener noreferrer">PROTAX-SSL</a></h3>
-          <span class="meta">Master's thesis · Vector Institute</span>
+  <ul class="grid">
+    <li>
+      <a class="card" href="designs/minimal/index.html">
+        <img class="thumb" src="designs/thumbs/minimal.jpg" alt="" loading="lazy">
+        <div class="body">
+          <h2 class="name"><span class="num">01</span> Minimal <span class="badge">Current</span></h2>
+          <p class="desc">Clean single column with system fonts. Follows the visitor's light or dark mode. Fastest to load and easiest to maintain.</p>
+          <span class="open">Open →</span>
         </div>
-        <p class="subtitle">Probabilistic taxonomic classification with self-supervised representations</p>
-        <p>
-          Identifying species from DNA barcodes is central to biodiversity monitoring, but reference
-          databases are incomplete and many specimens belong to species that have never been described.
-          PROTAX-SSL couples self-supervised DNA barcode foundation models (Transformer-based BarcodeBERT
-          and state-space BarcodeMamba) with PROTAX, a hierarchical probabilistic classifier, so every
-          prediction follows the taxonomy, comes with a calibrated probability, and can flag a specimen
-          as an unknown species.
-        </p>
-        <ul>
-          <li>Corrects the overconfidence of the underlying foundation models, producing probabilities that track empirical accuracy.</li>
-          <li>Combines complementary embedding spaces, improving species-level accuracy by <strong>3.1&nbsp;pp</strong> over the strongest standalone model.</li>
-          <li>Detects unknown species with <strong>99.9%</strong> accuracy on a fungal benchmark, up from 85.5% for PROTAX-GPU.</li>
-          <li>Achieved a <strong>117×</strong> training speedup on Vector's Killarney HPC cluster using CUDA C++ and JAX/XLA, released as PROTAX-GPU.V2.</li>
-        </ul>
-        <ul class="tags" aria-label="Technologies">
-          <li>JAX</li><li>CUDA C++</li><li>PyTorch</li><li>Self-supervised learning</li><li>Uncertainty calibration</li><li>SLURM HPC</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Dense Caption Generation and Label-Free Evaluation</h3>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="designs/helix/index.html">
+        <img class="thumb" src="designs/thumbs/helix.jpg" alt="" loading="lazy">
+        <div class="body">
+          <h2 class="name"><span class="num">02</span> Helix</h2>
+          <p class="desc">Dark, bioluminescent theme built around your research: an animated 3D DNA helix that follows the mouse, a portrait ringed with sequence text, a taxonomy tree that draws itself, count-up stats and scroll timelines.</p>
+          <span class="open">Open →</span>
         </div>
-        <p>
-          Generated fine-grained captions for biodiversity imagery with Microsoft Florence to support a
-          RAG pipeline for biodiversity documentation, and built a framework that uses VLMs (GPT-4o,
-          Molmo-72B) to assess caption quality without human-annotated reference captions.
-        </p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Small Arthropod Instance Segmentation</h3>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="designs/editorial/index.html">
+        <img class="thumb" src="designs/thumbs/editorial.jpg" alt="" loading="lazy">
+        <div class="body">
+          <h2 class="name"><span class="num">03</span> Editorial</h2>
+          <p class="desc">Print-magazine layout on warm paper: a huge serif name that slides in, your portrait in a vermilion arch, PROTAX-SSL as the cover story with a drop cap and self-drawing tree, a skills marquee and hover effects on every row.</p>
+          <span class="open">Open →</span>
         </div>
-        <p>
-          Isolated individual arthropods in high-resolution LIFEPLAN imagery for downstream taxonomic
-          classification by fine-tuning YOLOv11 and evaluating SAM2 with zero-shot, centroid-prompted,
-          and Florence-2-grounded segmentation.
-        </p>
-      </article>
-    </section>
-
-    <section aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Full Stack ML Engineer <span class="org">· University of Guelph</span></h3>
-          <span class="meta">Sep 2026 – Dec 2026</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="designs/bento/index.html">
+        <img class="thumb" src="designs/thumbs/bento.jpg" alt="" loading="lazy">
+        <div class="body">
+          <h2 class="name"><span class="num">04</span> Bento</h2>
+          <p class="desc">Dark dashboard of glass cards over slowly drifting colour: a live Guelph clock, count-up stats with comparison bars, a glow that follows the cursor, gentle 3D tilt and auto-scrolling skill rows.</p>
+          <span class="open">Open →</span>
         </div>
-        <ul>
-          <li>Building an end-to-end ML application spanning models, backend services, databases, authentication, and frontend.</li>
-          <li>Fine-tuning LLMs with PyTorch and Hugging Face, and integrating AI agents with LangChain.</li>
-          <li>Developing FastAPI services and React + Vite interfaces backed by Firebase Auth, Firestore, and PostgreSQL with pgvector.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Applied Machine Learning Engineer <span class="org">· <a href="https://www.botitapp.com/" target="_blank" rel="noopener noreferrer">Botit</a></span></h3>
-          <span class="meta">Oct 2023 – Jul 2024</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="designs/terminal/index.html">
+        <img class="thumb" src="designs/thumbs/terminal.jpg" alt="" loading="lazy">
+        <div class="body">
+          <h2 class="name"><span class="num">05</span> Terminal</h2>
+          <p class="desc">Your site as an interactive terminal. It types out neofetch with an ASCII portrait and every section, then visitors can run commands (help, projects, theme…) or tap buttons. Three colour themes and hidden easter eggs.</p>
+          <span class="open">Open →</span>
         </div>
-        <ul>
-          <li>Built a hybrid retrieval pipeline (BM25 + S-BERT + cross-encoder) for e-commerce search, raising semantic search accuracy from <strong>53% to 86%</strong> over the GloVe baseline.</li>
-          <li>Fine-tuned S-BERT on 1M domain pairs with custom loss functions to capture Anglo-Arabic terms, reducing ranking loss by <strong>37%</strong>.</li>
-          <li>Designed low-latency embedding-based retrieval with n-gram weighted autocorrection.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section aria-labelledby="education">
-      <h2 id="education">Education</h2>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>MASc in Engineering + AI (CSAI)</h3>
-          <span class="meta">2024 – 2026</span>
-        </div>
-        <p class="subtitle">University of Guelph &amp; Vector Institute · GPA 96/100</p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Bachelor's in Systems and Biomedical Engineering</h3>
-          <span class="meta">2019 – 2024</span>
-        </div>
-        <p class="subtitle">Cairo University · GPA 3.8/4</p>
-      </article>
-    </section>
-
-    <section aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
-      <dl class="skills">
-        <dt>Machine Learning</dt>
-        <dd>PyTorch, Hugging Face, JAX, W&amp;B, LangChain, Google ADK, LLMs, VLMs, NLP, computer vision, semantic search, self-supervised learning, probabilistic modeling, uncertainty calibration</dd>
-        <dt>Software</dt>
-        <dd>C, C++, Java, Git, OOP, algorithms &amp; data structures, Qt, SLURM HPC</dd>
-        <dt>Web</dt>
-        <dd>FastAPI, React, Vite, PostgreSQL, pgvector, Firestore, JavaScript, HTML/CSS</dd>
-      </dl>
-    </section>
-
-    <section aria-labelledby="honours">
-      <h2 id="honours">Honours &amp; Affiliations</h2>
-      <ul class="plain">
-        <li><span><a href="https://intermath.ai/" target="_blank" rel="noopener noreferrer">INTER-MATH-AI</a> Scholarship</span> <span class="meta">2024 – 2026</span></li>
-        <li><span><a href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer">Vector Institute</a> Research Grant</span> <span class="meta">2024 – 2026</span></li>
-        <li><span>NASA Space Apps Challenge, <a href="https://github.com/michaelhany510/space-super-hero" target="_blank" rel="noopener noreferrer">People's Choice Award</a></span></li>
-      </ul>
-      <p class="affiliations">
-        Research affiliations: University of Guelph Machine Learning Research Group ·
-        <a href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer">Vector Institute</a> ·
-        <a href="https://www.biodiversityai.org/home" target="_blank" rel="noopener noreferrer">AI and Biodiversity Change Global Center</a> ·
-        <a href="https://biodiversitygenomics.net/research/bioscan/" target="_blank" rel="noopener noreferrer">BIOSCAN</a> ·
-        <a href="https://www.helsinki.fi/en/projects/lifeplan" target="_blank" rel="noopener noreferrer">LIFEPLAN</a>
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Mohamed Mostafa</p>
-  </footer>
+      </a>
+    </li>
+  </ul>
 </body>
 </html>
