@@ -83,10 +83,10 @@ a:focus-visible {
 
 .avatar img {
   display: block;
-  width: 106%;
+  width: 88%;
   max-width: none;
   height: auto;
-  margin: 8% 0 0 -3%;
+  margin: 4% 0 0 6%;
 }
 
 h1 {
