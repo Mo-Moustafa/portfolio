@@ -1,154 +1,323 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design Options</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    :root {
-      --bg: #f6f6f4;
-      --card: #ffffff;
-      --text: #1c1d1f;
-      --muted: #62666d;
-      --rule: #e2e2df;
-      --accent: #2e5d94;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111214;
-        --card: #191a1d;
-        --text: #e6e6e8;
-        --muted: #9a9ea6;
-        --rule: #2a2c30;
-        --accent: #8db3e6;
-        color-scheme: dark;
-      }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0 auto;
-      max-width: 76rem;
-      padding: 3.5rem 1.25rem 4rem;
-      background: var(--bg);
-      color: var(--text);
-      font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
-    .lede { margin: 0.5rem 0 2.5rem; color: var(--muted); max-width: 40rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-      gap: 1.5rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: 14px;
-      overflow: hidden;
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35);
-    }
-    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .thumb {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: top;
-      border-bottom: 1px solid var(--rule);
-      background: var(--rule);
-    }
-    .body { padding: 1rem 1.15rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
-    .name { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; font-size: 1.1rem; }
-    .num { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-    .badge {
-      margin-left: auto;
-      padding: 0.05rem 0.55rem;
-      border: 1px solid var(--rule);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-    .desc { margin: 0.4rem 0 0.9rem; color: var(--muted); font-size: 0.95rem; }
-    .open { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
-    @media (prefers-reduced-motion: reduce) {
-      .card { transition: none; }
-      .card:hover { transform: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+<title>Mohamed Mostafa &mdash; Machine Learning Researcher</title>
+<meta name="description" content="Machine learning researcher working on predictive uncertainty, open-set recognition, and representation learning.">
+<meta name="author" content="Mohamed Mostafa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Mostafa &mdash; Machine Learning Researcher">
+<meta property="og:description" content="Machine learning researcher working on predictive uncertainty, open-set recognition, and representation learning.">
+<meta property="og:image" content="https://mo-moustafa.github.io/portfolio/images/profile.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-  <h1>Design options</h1>
-  <p class="lede">Five takes on the same content. Open each one, try it on your phone too, and pick the one to keep. The chosen design becomes the homepage and this folder gets removed.</p>
+<span class="progress" aria-hidden="true"></span>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="monogram" href="index.html" aria-label="Mohamed Mostafa — home">
+      <svg class="mk" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <circle cx="7" cy="8" r="2.6" fill="currentColor"/>
+        <circle cx="16.5" cy="6" r="1.7" fill="currentColor" opacity=".55"/>
+        <circle cx="17.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.6 2.4"/>
+        <circle cx="8.5" cy="17" r="1.5" fill="currentColor" opacity=".4"/>
+        <path d="M7 8 16.5 6M7 8 8.5 17" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      </svg>
+      <span>Mohamed Mostafa</span>
+    </a>
+    <div class="nav-group">
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="community.html">Community</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.9 5.9 4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
 
-  <ul class="grid">
-    <li>
-      <a class="card" href="designs/minimal/index.html">
-        <img class="thumb" src="designs/thumbs/minimal.jpg" alt="" loading="lazy">
-        <div class="body">
-          <h2 class="name"><span class="num">01</span> Minimal <span class="badge">Current</span></h2>
-          <p class="desc">Clean single column with system fonts. Follows the visitor's light or dark mode. Fastest to load and easiest to maintain.</p>
-          <span class="open">Open →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="designs/helix/index.html">
-        <img class="thumb" src="designs/thumbs/helix.jpg" alt="" loading="lazy">
-        <div class="body">
-          <h2 class="name"><span class="num">02</span> Helix</h2>
-          <p class="desc">Dark, bioluminescent theme built around your research: an animated 3D DNA helix that follows the mouse, a portrait ringed with sequence text, a taxonomy tree that draws itself, count-up stats and scroll timelines.</p>
-          <span class="open">Open →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="designs/editorial/index.html">
-        <img class="thumb" src="designs/thumbs/editorial.jpg" alt="" loading="lazy">
-        <div class="body">
-          <h2 class="name"><span class="num">03</span> Editorial</h2>
-          <p class="desc">Print-magazine layout on warm paper: a huge serif name that slides in, your portrait in a vermilion arch, PROTAX-SSL as the cover story with a drop cap and self-drawing tree, a skills marquee and hover effects on every row.</p>
-          <span class="open">Open →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="designs/bento/index.html">
-        <img class="thumb" src="designs/thumbs/bento.jpg" alt="" loading="lazy">
-        <div class="body">
-          <h2 class="name"><span class="num">04</span> Bento</h2>
-          <p class="desc">Dark dashboard of glass cards over slowly drifting colour: a live Guelph clock, count-up stats with comparison bars, a glow that follows the cursor, gentle 3D tilt and auto-scrolling skill rows.</p>
-          <span class="open">Open →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="designs/terminal/index.html">
-        <img class="thumb" src="designs/thumbs/terminal.jpg" alt="" loading="lazy">
-        <div class="body">
-          <h2 class="name"><span class="num">05</span> Terminal</h2>
-          <p class="desc">Your site as an interactive terminal. It types out neofetch with an ASCII portrait and every section, then visitors can run commands (help, projects, theme…) or tap buttons. Three colour themes and hidden easter eggs.</p>
-          <span class="open">Open →</span>
-        </div>
-      </a>
-    </li>
+<section class="hero">
+  <canvas class="hero-field" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="reveal" data-delay="1">Mohamed Mostafa</h1>
+      <p class="role reveal" data-delay="1">Machine learning researcher <span class="sep"></span> <span class="where">uncertainty &middot; representation learning</span></p>
+      <div class="bio reveal" data-delay="2">
+        <p>I am a machine learning researcher at the <strong>University of Guelph</strong> and the <strong>Vector Institute</strong>, where I completed my <strong>MASc in Engineering + AI</strong> (2026) advised by <a href="https://www.gwtaylor.ca/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Graham Taylor</a>. My thesis, PROTAX-SSL, places hierarchical probabilistic inference over self-supervised representations.</p>
+        <p>I work on <span class="kw">predictive uncertainty calibration</span>, <span class="kw">open-set recognition</span>, and representation learning: models that report how much of their confidence is earned, and recognise when a query falls outside everything they were trained on. I am also interested in evaluating foundation models where labels are scarce or absent, and in the systems work that makes large-scale probabilistic inference tractable.</p>
+        <p>Before Guelph I completed a BSc in Systems and Biomedical Engineering at Cairo University (2024), and worked on information retrieval and representation learning in industry.</p>
+      </div>
+    </div>
+    <div class="hero-portrait reveal" data-delay="3">
+      <div class="portrait">
+        <img src="images/portrait.png" alt="Portrait of Mohamed Mostafa." width="300" height="338">
+        <span class="frame-mark">MASc &middot; Guelph / Vector</span>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:mmosta03@uoguelph.ca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>Email<span class="go">&rarr;</span></a>
+        <a href="https://linkedin.com/in/mohamed-moustafa2774" target="_blank" rel="noopener noreferrer"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn<span class="go">&rarr;</span></a>
+        <a href="https://github.com/Mo-Moustafa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.5-6.3-3m12.6 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-4 1.4a13.7 13.7 0 0 0-7.2 0C5 1.2 3.8 1.6 3.8 1.6a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"/></svg>GitHub<span class="go">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="research">
+  <header class="section-head reveal">
+    <div><h2>Selected work</h2></div>
+  </header>
+  <p class="section-lede reveal">My research centres on predictive uncertainty and open-set recognition over self-supervised representations &mdash; on building models that can report how much of their confidence is earned, and recognise when a query falls outside everything they were trained on.</p>
+  <div class="projects">
+<article class="project reveal featured" id="protax">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">Master&rsquo;s thesis <span class="dot"></span> Vector Institute</p>
+  <h3><a href="https://github.com/Mo-Moustafa/PROTAX-SSL" target="_blank" rel="noopener noreferrer">PROTAX-SSL <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+  <p class="sub">Probabilistic taxonomic classification with self-supervised representations</p>
+  <p class="desc">Self-supervised encoders learn representations that carry hierarchical structure, but the classifiers built on top of them give no principled account of their own uncertainty and assume every query belongs to a class they have seen. PROTAX-SSL places a hierarchical probabilistic model over those representations, so that a prediction comes with a calibrated probability and the option of no known class at all.</p>
+  <ul class="method">
+    <li>Predictive uncertainty calibration, correcting the overconfidence inherited from the pretraining objective.</li>
+    <li>Open-set recognition under incomplete reference databases, modelled explicitly rather than thresholded after the fact.</li>
+    <li>Fusion of complementary embedding spaces &mdash; a transformer encoder and a state-space encoder &mdash; inside one probabilistic model.</li>
+    <li>Training and inference rewritten in JAX/XLA and CUDA C++ for SLURM-based HPC.</li>
   </ul>
+  <div class="metrics">
+    <div class="metric"><b>+3.1<small> p.p.</small></b><span>over the strongest encoder</span></div>
+    <div class="metric"><b>117&times;</b><span>training speed-up</span></div>
+  </div>
+  <div class="spacer"></div>
+  <ul class="tags"><li>Probabilistic modelling</li><li>Calibration</li><li>Open-set recognition</li><li>Self-supervised learning</li><li>JAX</li><li>CUDA C++</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top">
+    <p class="label label-accent">Encode &middot; fuse &middot; infer</p>
+    <span class="label">PROTAX-SSL</span>
+  </div>
+  <div class="viz-stage" data-pipe>
+    <div class="pipe">
+
+      <div class="pstage" data-step="1">
+        <span class="pnum">01</span>
+        <div class="pbody seqbox">
+          <p class="plabel">DNA barcode sequence</p>
+          <div class="seqstrip"><span>ATG&#8201;CCA&#8201;GTT&#8201;GAC&#8201;TAC&#8201;AAG&#8201;GCT&#8201;TCG&#8201;ATC&#8201;CGA&#8201;TTG&#8201;CAA&#8201;GGT&#8201;ACC&#8201;TGA&#8201;</span><span>ATG&#8201;CCA&#8201;GTT&#8201;GAC&#8201;TAC&#8201;AAG&#8201;GCT&#8201;TCG&#8201;ATC&#8201;CGA&#8201;TTG&#8201;CAA&#8201;GGT&#8201;ACC&#8201;TGA&#8201;</span></div>
+        </div>
+      </div>
+
+      <div class="pflow"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 7 26 5 26 12"/><path d="M50 0 C50 7 74 5 74 12"/></svg></div>
+
+      <div class="pstage encoders" data-step="2">
+        <span class="pnum">02</span>
+        <div class="pbody enc">
+          <b>BarcodeBERT</b><small>transformer encoder</small>
+          <span class="emb"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i></span>
+        </div>
+        <div class="pbody enc">
+          <b>BarcodeMamba</b><small>state-space encoder</small>
+          <span class="emb alt"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i></span>
+        </div>
+      </div>
+
+      <div class="pflow"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M26 0 C26 7 50 5 50 12"/><path d="M74 0 C74 7 50 5 50 12"/></svg></div>
+
+      <div class="pstage" data-step="3">
+        <span class="pnum">03</span>
+        <div class="pbody unified">
+          <b>PROTAX-SSL</b><small>hierarchical probabilistic model over multimodal features</small>
+          <div class="feats"><span>embeddings</span><span>k-NN distances</span><span>sequence features</span><span>taxonomic structure</span></div>
+        </div>
+      </div>
+
+      <div class="pflow"><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 7 17 5 17 12"/><path d="M50 0 V12"/><path d="M50 0 C50 7 83 5 83 12"/></svg></div>
+
+      <div class="pstage outs" data-step="4">
+        <span class="pnum">04</span>
+        <div class="pbody out">
+          <b>+25.4<small>&#8202;p.p.</small></b><span>species accuracy</span>
+        </div>
+        <div class="pbody out">
+          <b>calibrated</b><span>uncertainty</span>
+          <i class="minibar"><u style="--w:82%"></u></i><i class="minibar obs"><u style="--w:81%"></u></i>
+        </div>
+        <div class="pbody out unknown-out">
+          <b>unknown species</b><span>detection</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  </div>
+</article>
+<article class="project reveal flip" id="caption">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">Vision&ndash;language models <span class="dot"></span> Evaluation methodology</p>
+  <h3>Dense captioning and label-free evaluation</h3>
+  <p class="sub">Judging generated descriptions where no reference annotations exist</p>
+  <p class="desc">Fine-grained captions are easy to generate and hard to score: the domains that need them are exactly the ones with no human-written references to compare against. I generated dense descriptions with Microsoft Florence to support a retrieval-augmented documentation pipeline, then built an evaluation protocol in which larger vision&ndash;language models act as judges, scoring descriptions against the image itself rather than against a reference string.</p>
+  <ul class="method">
+    <li>Reference-free evaluation with VLM judges (GPT-4o, Molmo-72B) over explicit scoring criteria.</li>
+    <li>Prompt design and criterion decomposition to separate descriptive fidelity from unsupported specificity.</li>
+    <li>Caption generation feeding a retrieval-augmented pipeline over visual documentation.</li>
+  </ul>
+  <div class="spacer"></div>
+  <ul class="tags"><li>Vision&ndash;language models</li><li>LLM-as-judge</li><li>Reference-free evaluation</li><li>RAG</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top"><p class="label label-accent">Caption &middot; then judge</p><span class="label">Florence &rarr; VLM judges</span></div>
+  <div class="viz-stage" data-caption>
+    <div class="cap-photo">
+      <img src="images/butterfly-wild.jpg" alt="A butterfly feeding on a wildflower in its natural habitat." loading="lazy" width="900" height="600">
+      <span class="scanline" aria-hidden="true"></span>
+      <span class="region" data-tag="wing venation" style="left:27%;top:22%;width:33%;height:33%"></span>
+      <span class="region" data-tag="floral host" style="left:46%;top:49%;width:22%;height:27%"></span>
+      <span class="region" data-tag="background" style="left:5%;top:60%;width:30%;height:28%"></span>
+      <span class="credit">Photo: Muhammad Yasir / <a href="https://unsplash.com/photos/orange-black-and-white-butterfly-perched-on-green-plant-CRwkLJhFTcs" target="_blank" rel="noopener noreferrer">Unsplash</a></span>
+    </div>
+    <div class="caption-out">
+      <p class="label">Generated description</p>
+      <p data-typed data-text="An orange and black butterfly rests on a small yellow flower head, dark wing venation and white marginal spots visible against a blurred meadow."></p>
+    </div>
+    <div class="judges">
+      <div class="judge"><span>Descriptive fidelity <b>0.91</b></span><div class="bar"><i data-score="91"></i></div></div>
+      <div class="judge"><span>Taxonomic specificity <b>0.78</b></span><div class="bar"><i data-score="78"></i></div></div>
+    </div>
+  </div>
+  <div class="viz-foot"><span>Schematic of the evaluation loop</span><span>GPT-4o &middot; Molmo-72B as judges</span></div>
+</div>
+
+  </div>
+</article>
+<article class="project reveal" id="seg">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">Computer vision <span class="dot"></span> Foundation-model adaptation</p>
+  <h3>Instance segmentation of small arthropods</h3>
+  <p class="sub">Comparing fine-tuning against prompted and grounded segmentation</p>
+  <p class="desc">Downstream taxonomic models need one specimen per image, while the source plates hold dozens of millimetre-scale bodies at high resolution. The question was methodological as much as practical: when does adapting a detector to domain data beat prompting a general segmentation foundation model, and what kind of prompt carries the most signal?</p>
+  <ul class="method">
+    <li>Supervised fine-tuning of YOLOv11 on domain-annotated plates.</li>
+    <li>SAM2 evaluated under three prompting regimes &mdash; zero-shot, centroid-prompted, and Florence-2-grounded.</li>
+    <li>Tiling and resolution handling for objects that occupy a fraction of a percent of the frame.</li>
+  </ul>
+  <div class="spacer"></div>
+  <ul class="tags"><li>Instance segmentation</li><li>SAM2</li><li>YOLOv11</li><li>Open-vocabulary grounding</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top"><p class="label label-accent">Drag to compare</p><span class="label">LIFEPLAN plate</span></div>
+  <div class="viz-stage" data-wipe>
+    <div class="wipe">
+      <img class="wipe-base" src="images/segmentation-raw.png" alt="A high-resolution specimen plate: several millimetre-scale arthropods on a white background." loading="lazy" width="676" height="656">
+      <div class="wipe-top"><img src="images/segmentation.png" alt="The same plate with each arthropod isolated by an instance mask." loading="lazy" width="676" height="656"></div>
+      <span class="wipe-line" aria-hidden="true"><i></i></span>
+      <span class="wipe-tag left">raw plate</span>
+      <span class="wipe-tag right">instance masks</span>
+      <span class="wipe-count" data-count>9 instances</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Reveal the instance masks">
+    </div>
+  </div>
+  <div class="viz-foot"><span>YOLOv11 fine-tuned &middot; SAM2</span><span>zero-shot / centroid / grounded</span></div>
+</div>
+
+  </div>
+</article>
+
+  </div>
+  <p class="section-lede reveal" style="margin:34px 0 0"><a class="btn ghost" href="projects.html">All projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+</section>
+
+<section class="section wrap" id="education">
+  <header class="section-head reveal">
+    <div><h2>Education</h2></div>
+  </header>
+  <div class="timeline reveal">
+    <article class="tl-item">
+      <p class="tl-when">Sep 2024 &mdash; Aug 2026</p>
+      <div class="tl-main">
+        <h3>MASc, Engineering + AI (CSAI)</h3>
+        <p class="tl-org">University of Guelph &middot; Vector Institute</p>
+        <p>Thesis on probabilistic taxonomic classification with self-supervised representations, advised by Prof. Graham Taylor: uncertainty calibration, open-set recognition, and representation fusion.</p>
+      </div>
+      <div class="tl-side"><strong>96/100</strong><span>Guelph, Canada</span></div>
+    </article>
+    <article class="tl-item">
+      <p class="tl-when">Oct 2019 &mdash; Jul 2024</p>
+      <div class="tl-main">
+        <h3>BSc, Systems and Biomedical Engineering</h3>
+        <p class="tl-org">Cairo University</p>
+        <p>Signals and systems, computation, and numerical methods, with coursework spanning algorithms, software engineering, and statistical modelling.</p>
+      </div>
+      <div class="tl-side"><strong>3.8/4.0</strong><span>Cairo, Egypt</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="section wrap" id="experience">
+  <header class="section-head reveal">
+    <div><h2>Experience</h2></div>
+  </header>
+  <div class="timeline reveal">
+    <article class="tl-item">
+      <p class="tl-when">Sep 2026 &mdash; Dec 2026</p>
+      <div class="tl-main">
+        <h3>Full Stack ML Engineer</h3>
+        <p class="tl-org">University of Guelph</p>
+        <ul>
+          <li>Developing an end-to-end ML application, integrating models, backend services, databases, authentication, and frontend components.</li>
+          <li>Fine-tuning LLMs with PyTorch and Hugging Face, and integrating AI agents with LangChain.</li>
+          <li>Building REST APIs and backend services with FastAPI.</li>
+          <li>Developing web interfaces with React and Vite.</li>
+          <li>Integrating Firebase Authentication, Firestore, and PostgreSQL with pgvector for authentication, data management, and vector embeddings.</li>
+        </ul>
+      </div>
+      <div class="tl-side"><span class="now-tag"><i></i> Current</span><span>Guelph, Canada</span></div>
+    </article>
+    <article class="tl-item">
+      <p class="tl-when">Oct 2023 &mdash; Jul 2024</p>
+      <div class="tl-main">
+        <h3>Applied Machine Learning Engineer</h3>
+        <p class="tl-org"><a href="https://www.botitapp.com/" target="_blank" rel="noopener noreferrer">Botit</a></p>
+        <ul>
+          <li>Built a hybrid IR pipeline (BM25 + S-BERT + cross-encoder) for e-commerce, raising semantic search accuracy from 53% to 86% over the company&rsquo;s GloVe baseline.</li>
+          <li>Fine-tuned S-BERT on one million domain pairs to capture Anglo-Arabic terms using data-customised loss functions, reducing ranking loss by 37%.</li>
+          <li>Designed optimised embedding-based retrieval pipelines with n-gram weighted autocorrection, keeping latency low at high retrieval quality.</li>
+        </ul>
+      </div>
+      <div class="tl-side"><span>Cairo, Egypt</span></div>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer wrap">
+  <p>&copy; <span data-year></span> Mohamed Mostafa</p>
+  <nav class="footer-links" aria-label="Elsewhere">
+    <a href="mailto:mmosta03@uoguelph.ca">Email</a>
+    <a href="https://linkedin.com/in/mohamed-moustafa2774" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/Mo-Moustafa" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</footer>
+<script src="main.js" defer></script>
 </body>
 </html>
