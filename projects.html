@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=12">
 <script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
     </a>
     <div class="nav-group">
       <nav class="site-nav" aria-label="Main">
-        <a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="community.html">Community</a>
+        <a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="teaching.html">Teaching</a><a href="community.html">Community</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch colour theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.9 5.9 4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"/></svg>
@@ -49,30 +49,33 @@
 
 <section class="section wrap">
   <header class="section-head reveal">
-    <div><h2>Research and engineering</h2></div>
+    <div><h2>Biodiversity &amp; genomics</h2></div>
   </header>
-  <p class="section-lede reveal">Each project below started from a methodological question rather than an application: how to make a confidence estimate mean something, how to score a generated description with no reference to compare against, how to prompt a segmentation model that has never seen the domain, how to make exact probabilistic inference fast enough to be run at all.</p>
-  <div class="projects">
+  <p class="section-lede reveal">Work on DNA barcodes and biodiversity imagery: a probabilistic classifier and the compute engine behind it, a tutorial that makes the underlying model readable, and two vision projects that feed it.</p>
+  <div class="projects" style="margin-top:36px">
+
 <article class="project reveal featured" id="protax">
   <div class="project-inner">
 
 <div class="project-body">
-  <p class="project-tagline label">Master&rsquo;s thesis <span class="dot"></span> Vector Institute</p>
+  <p class="project-tagline label">
+    <a class="orglogo bare" href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer" aria-label="Vector Institute"><img class="lg-light" src="images/logos/n/vector-light.png?v=4" alt="Vector Institute" loading="lazy" width="761" height="400"><img class="lg-dark" src="images/logos/n/vector-dark.png?v=4" alt="" aria-hidden="true" loading="lazy" width="761" height="400"></a>
+    Master&rsquo;s thesis <span class="dot"></span> Vector Institute
+  </p>
   <h3><a href="https://github.com/Mo-Moustafa/PROTAX-SSL" target="_blank" rel="noopener noreferrer">PROTAX-SSL <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
   <p class="sub">Probabilistic taxonomic classification with self-supervised representations</p>
-  <p class="desc">Self-supervised encoders learn representations that carry hierarchical structure, but the classifiers built on top of them give no principled account of their own uncertainty and assume every query belongs to a class they have seen. PROTAX-SSL places a hierarchical probabilistic model over those representations, so that a prediction comes with a calibrated probability and the option of no known class at all.</p>
+  <p class="desc">A hierarchical probabilistic framework that sits on top of self-supervised foundation-model representations of DNA barcodes. It improves predictive uncertainty calibration, corrects the overconfidence of the underlying encoders, and handles open-set recognition of novel species. It also combines complementary embedding spaces inside one model, improving accuracy beyond any single space. Advised by <a href="https://www.gwtaylor.ca/" target="_blank" rel="noopener noreferrer">Prof.&nbsp;Graham Taylor</a>.</p>
   <ul class="method">
-    <li>Predictive uncertainty calibration, correcting the overconfidence inherited from the pretraining objective.</li>
-    <li>Open-set recognition under incomplete reference databases, modelled explicitly rather than thresholded after the fact.</li>
-    <li>Fusion of complementary embedding spaces &mdash; a transformer encoder and a state-space encoder &mdash; inside one probabilistic model.</li>
-    <li>Training and inference rewritten in JAX/XLA and CUDA C++ for SLURM-based HPC.</li>
+    <li>Couples self-supervised encoders &mdash; Transformer-based BarcodeBERT and state-space BarcodeMamba &mdash; with probabilistic inference.</li>
+    <li>Optimised for uncertainty calibration, correcting overconfidence inherited from the foundation models.</li>
+    <li>Combines complementary embedding spaces in a unified framework.</li>
+    <li>Flexible mechanism for integrating heterogeneous features and multimodal data.</li>
   </ul>
   <div class="metrics">
-    <div class="metric"><b>+3.1<small> p.p.</small></b><span>over the strongest encoder</span></div>
-    <div class="metric"><b>117&times;</b><span>training speed-up</span></div>
+    <div class="metric"><b>+3.1<small> %</small></b><span>species-level accuracy over BarcodeMamba</span></div>
   </div>
   <div class="spacer"></div>
-  <ul class="tags"><li>Probabilistic modelling</li><li>Calibration</li><li>Open-set recognition</li><li>Self-supervised learning</li><li>JAX</li><li>CUDA C++</li></ul>
+  <ul class="tags"><li>Probabilistic modelling</li><li>Uncertainty calibration</li><li>Open-set recognition</li><li>Self-supervised learning</li></ul>
 </div>
 
 
@@ -97,11 +100,11 @@
       <div class="pstage encoders" data-step="2">
         <span class="pnum">02</span>
         <div class="pbody enc">
-          <b>BarcodeBERT</b><small>transformer encoder</small>
+          <b>BarcodeBERT</b><small><span class="tico t-hf" style="--src:url(images/tools/huggingface.svg?v=4)" aria-hidden="true"></span> transformer encoder</small>
           <span class="emb"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i></span>
         </div>
         <div class="pbody enc">
-          <b>BarcodeMamba</b><small>state-space encoder</small>
+          <b>BarcodeMamba</b><small><span class="tico t-hf" style="--src:url(images/tools/huggingface.svg?v=4)" aria-hidden="true"></span> state-space encoder</small>
           <span class="emb alt"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i><i style="--d:7"></i><i style="--d:8"></i><i style="--d:9"></i><i style="--d:10"></i><i style="--d:11"></i><i style="--d:12"></i><i style="--d:13"></i><i style="--d:14"></i><i style="--d:15"></i></span>
         </div>
       </div>
@@ -121,7 +124,7 @@
       <div class="pstage outs" data-step="4">
         <span class="pnum">04</span>
         <div class="pbody out">
-          <b>+25.4<small>&#8202;p.p.</small></b><span>species accuracy</span>
+          <b>+3.1<small>&#8202;%</small></b><span>species accuracy</span>
         </div>
         <div class="pbody out">
           <b>calibrated</b><span>uncertainty</span>
@@ -138,18 +141,113 @@
 
   </div>
 </article>
+<article class="project reveal flip" id="gpu">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">
+    <a class="orglogo bare" href="https://vectorinstitute.ai/" target="_blank" rel="noopener noreferrer" aria-label="Vector Institute"><img class="lg-light" src="images/logos/n/vector-light.png?v=4" alt="Vector Institute" loading="lazy" width="761" height="400"><img class="lg-dark" src="images/logos/n/vector-dark.png?v=4" alt="" aria-hidden="true" loading="lazy" width="761" height="400"></a>
+    Systems for research <span class="dot"></span> Open source
+  </p>
+  <h3>PROTAX-GPU.V2</h3>
+  <p class="sub">The compute engine behind the thesis experiments</p>
+  <p class="desc">An improved and extended version of an open-source research codebase, developed through debugging, refactoring, and performance optimisation. The work was accelerating large-scale training and inference on Vector&rsquo;s Killarney SLURM-based HPC cluster using CUDA&nbsp;C++ and JAX/XLA, which is what made the full-scale PROTAX-SSL experiments runnable.</p>
+  <ul class="method">
+    <li>Custom CUDA&nbsp;C++ kernels with JAX/XLA for large-scale training and inference.</li>
+    <li>Debugging, refactoring, and performance optimisation of an inherited open-source research codebase.</li>
+    <li>Scaling experiments across Vector&rsquo;s Killarney SLURM-managed GPU cluster.</li>
+  </ul>
+  <div class="metrics">
+    <div class="metric"><b>117&times;</b><span>training speed-up over the base implementation</span></div>
+  </div>
+  <div class="spacer"></div>
+  <ul class="tags"><li>JAX / XLA</li><li>CUDA C++</li><li>SLURM HPC</li><li>Performance optimisation</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top"><p class="label label-accent">Training throughput</p><span class="label">Killarney &middot; SLURM</span></div>
+  <div class="viz-stage" data-bars>
+    <p class="big-stat"><b data-countup="117" data-suffix="&times;">0&times;</b><span>faster end-to-end training after the rewrite</span></p>
+    <div class="bars">
+      <div class="bar-row alt"><span>Base version</span><div class="track"><i data-w="100"></i><b>1.00 &times; time</b></div></div>
+      <div class="bar-row"><span>JAX/XLA + CUDA</span><div class="track"><i data-w="6"></i><b>0.009 &times; time</b></div></div>
+    </div>
+  </div>
+  <div class="viz-foot"><span>Relative wall-clock per epoch</span><span class="tool-row"><span class="tool"><img src="images/tools/jax.png?v=4" alt="" aria-hidden="true" width="250" height="145">JAX / XLA</span><span class="tool"><span class="tico t-nvidia" style="--src:url(images/tools/nvidia.svg?v=4)" aria-hidden="true"></span>CUDA C++</span></span></div>
+</div>
+
+  </div>
+</article>
+<article class="project reveal" id="tutorial">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">Research communication <span class="dot"></span> Open educational resource</p>
+  <h3><a href="https://colab.research.google.com/drive/15rDqmJLXT2vamaEYnN82V6gFFKyKZzj8?usp=sharing" target="_blank" rel="noopener noreferrer">PROTAX tutorial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+  <p class="sub">A step-by-step Python translation of the original R/Perl model</p>
+  <p class="desc">The PROTAX model was published with an implementation in R and Perl, which puts it out of reach for a good share of the people who would use it. This tutorial translates the model from the <a href="https://academic.oup.com/bioinformatics/article/32/19/2920/2196481" target="_blank" rel="noopener noreferrer">original research paper</a> into a clear, step-by-step Python implementation aimed at researchers with varying technical backgrounds.</p>
+  <ul class="method">
+    <li>Line-by-line translation of the published model from R/Perl into Python.</li>
+    <li>Written as a runnable notebook, with the probabilistic machinery broken into readable steps.</li>
+    <li>Aimed at researchers across a range of programming backgrounds.</li>
+  </ul>
+  <div class="spacer"></div>
+  <ul class="tags"><li>Python</li><li>Probabilistic modelling</li><li>Reproducibility</li><li>Teaching material</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top"><p class="label label-accent">R / Perl &rarr; Python</p><span class="label">Google Colab</span></div>
+  <div class="viz-stage port-stage">
+    <div class="port">
+      <div class="port-side from">
+        <p class="label">Published implementation</p>
+        <div class="port-marks">
+          <span class="tico t-r" style="--src:url(images/tools/r.svg?v=4);--t:40px" role="img" aria-label="R"></span>
+          <span class="tico t-perl" style="--src:url(images/tools/perl.svg?v=4);--t:40px" role="img" aria-label="Perl"></span>
+        </div>
+        <p class="port-note">R &amp; Perl, as released with the paper</p>
+      </div>
+
+      <div class="port-arrow" aria-hidden="true">
+        <svg viewBox="0 0 64 24"><path d="M2 12h56M50 5l8 7-8 7"/></svg>
+        <span>translated</span>
+      </div>
+
+      <div class="port-side to">
+        <p class="label">This tutorial</p>
+        <div class="port-marks">
+          <span class="tico t-python" style="--src:url(images/tools/python.svg?v=4);--t:40px" role="img" aria-label="Python"></span>
+          <span class="tico t-jupyter" style="--src:url(images/tools/jupyter.svg?v=4);--t:40px" role="img" aria-label="Jupyter"></span>
+        </div>
+        <p class="port-note">A runnable, step-by-step notebook</p>
+      </div>
+    </div>
+    <p class="port-foot">
+      <span class="tool-bare"><span class="tico t-colab" style="--src:url(images/tools/googlecolab.svg?v=4)"></span>Opens in Google&nbsp;Colab</span>
+    </p>
+  </div>
+  <div class="viz-foot"><span>Open tutorial</span><span>runnable end to end</span></div>
+</div>
+
+  </div>
+</article>
 <article class="project reveal flip" id="caption">
   <div class="project-inner">
 
 <div class="project-body">
-  <p class="project-tagline label">Vision&ndash;language models <span class="dot"></span> Evaluation methodology</p>
-  <h3>Dense captioning and label-free evaluation</h3>
+  <p class="project-tagline label">
+    <a class="orglogo" href="https://biodiversitygenomics.net/research/bioscan/" target="_blank" rel="noopener noreferrer" aria-label="BIOSCAN"><img src="images/logos/n/bioscan.png?v=4" alt="BIOSCAN" loading="lazy" width="358" height="400"></a>
+    Vision&ndash;language models <span class="dot"></span> Evaluation methodology
+  </p>
+  <h3>Dense caption generation and label-free evaluation</h3>
   <p class="sub">Judging generated descriptions where no reference annotations exist</p>
-  <p class="desc">Fine-grained captions are easy to generate and hard to score: the domains that need them are exactly the ones with no human-written references to compare against. I generated dense descriptions with Microsoft Florence to support a retrieval-augmented documentation pipeline, then built an evaluation protocol in which larger vision&ndash;language models act as judges, scoring descriptions against the image itself rather than against a reference string.</p>
+  <p class="desc">Fine-grained captions for biodiversity imagery, generated with Microsoft Florence to support a RAG pipeline for biodiversity documentation and knowledge retrieval. Alongside the generator, a label-free caption evaluation framework uses vision&ndash;language models to assess caption quality automatically, without human-annotated reference captions.</p>
   <ul class="method">
-    <li>Reference-free evaluation with VLM judges (GPT-4o, Molmo-72B) over explicit scoring criteria.</li>
-    <li>Prompt design and criterion decomposition to separate descriptive fidelity from unsupported specificity.</li>
-    <li>Caption generation feeding a retrieval-augmented pipeline over visual documentation.</li>
+    <li>Dense caption generation for biodiversity imagery with Microsoft Florence.</li>
+    <li>Captions feeding a retrieval-augmented pipeline for biodiversity documentation and knowledge retrieval.</li>
+    <li>Label-free evaluation framework using VLM judges, including GPT-4o and Molmo-72B.</li>
   </ul>
   <div class="spacer"></div>
   <ul class="tags"><li>Vision&ndash;language models</li><li>LLM-as-judge</li><li>Reference-free evaluation</li><li>RAG</li></ul>
@@ -160,7 +258,7 @@
   <div class="viz-top"><p class="label label-accent">Caption &middot; then judge</p><span class="label">Florence &rarr; VLM judges</span></div>
   <div class="viz-stage" data-caption>
     <div class="cap-photo">
-      <img src="images/butterfly-wild.jpg" alt="A butterfly feeding on a wildflower in its natural habitat." loading="lazy" width="900" height="600">
+      <img src="images/butterfly-wild.jpg?v=4" alt="A butterfly feeding on a wildflower in its natural habitat." loading="lazy" width="900" height="600">
       <span class="scanline" aria-hidden="true"></span>
       <span class="region" data-tag="wing venation" style="left:27%;top:22%;width:33%;height:33%"></span>
       <span class="region" data-tag="floral host" style="left:46%;top:49%;width:22%;height:27%"></span>
@@ -171,12 +269,12 @@
       <p class="label">Generated description</p>
       <p data-typed data-text="An orange and black butterfly rests on a small yellow flower head, dark wing venation and white marginal spots visible against a blurred meadow."></p>
     </div>
-    <div class="judges">
-      <div class="judge"><span>Descriptive fidelity <b>0.91</b></span><div class="bar"><i data-score="91"></i></div></div>
-      <div class="judge"><span>Taxonomic specificity <b>0.78</b></span><div class="bar"><i data-score="78"></i></div></div>
+    <div class="judge-note">
+      <p class="label">Judged by VLMs, no reference caption</p>
+      <ul class="tool-row"><li class="tool"><span class="tico t-openai" style="--src:url(images/tools/openai.svg?v=4)" aria-hidden="true"></span>GPT-4o</li><li class="tool">Molmo-72B</li></ul>
     </div>
   </div>
-  <div class="viz-foot"><span>Schematic of the evaluation loop</span><span>GPT-4o &middot; Molmo-72B as judges</span></div>
+  <div class="viz-foot"><span>Schematic of the evaluation loop</span><span>illustrative example, not measured output</span></div>
 </div>
 
   </div>
@@ -185,14 +283,17 @@
   <div class="project-inner">
 
 <div class="project-body">
-  <p class="project-tagline label">Computer vision <span class="dot"></span> Foundation-model adaptation</p>
-  <h3>Instance segmentation of small arthropods</h3>
-  <p class="sub">Comparing fine-tuning against prompted and grounded segmentation</p>
-  <p class="desc">Downstream taxonomic models need one specimen per image, while the source plates hold dozens of millimetre-scale bodies at high resolution. The question was methodological as much as practical: when does adapting a detector to domain data beat prompting a general segmentation foundation model, and what kind of prompt carries the most signal?</p>
+  <p class="project-tagline label">
+    <a class="orglogo bare" href="https://www.helsinki.fi/en/projects/lifeplan" target="_blank" rel="noopener noreferrer" aria-label="University of Helsinki — LIFEPLAN"><img class="lg-light" src="images/logos/n/helsinki-light.png?v=4" alt="University of Helsinki" loading="lazy" width="343" height="400"><img class="lg-dark" src="images/logos/n/helsinki-dark.png?v=4" alt="" aria-hidden="true" loading="lazy" width="343" height="400"></a>
+    Computer vision <span class="dot"></span> Foundation-model adaptation
+  </p>
+  <h3>Small arthropod instance segmentation</h3>
+  <p class="sub">Isolating individual specimens to support downstream taxonomic classification</p>
+  <p class="desc">An instance segmentation pipeline that isolates individual arthropods from high-resolution LIFEPLAN biodiversity imagery, so that downstream taxonomic classification sees one specimen at a time rather than a crowded plate.</p>
   <ul class="method">
-    <li>Supervised fine-tuning of YOLOv11 on domain-annotated plates.</li>
-    <li>SAM2 evaluated under three prompting regimes &mdash; zero-shot, centroid-prompted, and Florence-2-grounded.</li>
-    <li>Tiling and resolution handling for objects that occupy a fraction of a percent of the frame.</li>
+    <li>YOLOv11 fine-tuned on domain-specific annotated data.</li>
+    <li>SAM2 evaluated under three regimes &mdash; zero-shot, centroid-prompted, and Florence-2-grounded segmentation.</li>
+    <li>Built against high-resolution LIFEPLAN biodiversity imagery.</li>
   </ul>
   <div class="spacer"></div>
   <ul class="tags"><li>Instance segmentation</li><li>SAM2</li><li>YOLOv11</li><li>Open-vocabulary grounding</li></ul>
@@ -200,74 +301,60 @@
 
 
 <div class="viz">
-  <div class="viz-top"><p class="label label-accent">Drag to compare</p><span class="label">LIFEPLAN plate</span></div>
-  <div class="viz-stage" data-wipe>
-    <div class="wipe">
-      <img class="wipe-base" src="images/segmentation-raw.png" alt="A high-resolution specimen plate: several millimetre-scale arthropods on a white background." loading="lazy" width="676" height="656">
-      <div class="wipe-top"><img src="images/segmentation.png" alt="The same plate with each arthropod isolated by an instance mask." loading="lazy" width="676" height="656"></div>
-      <span class="wipe-line" aria-hidden="true"><i></i></span>
-      <span class="wipe-tag left">raw plate</span>
-      <span class="wipe-tag right">instance masks</span>
-      <span class="wipe-count" data-count>9 instances</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Reveal the instance masks">
+  <div class="viz-top"><p class="label label-accent">Instance segmentation</p><span class="label">LIFEPLAN plate</span></div>
+  <div class="viz-stage" data-seg>
+    <div class="seg-stage">
+      <img class="seg-plate" src="images/segmentation-raw.png?v=4" alt="A high-resolution specimen plate: several millimetre-scale arthropods on a white background." loading="lazy" width="676" height="656">
+      <span class="seg-sweep" aria-hidden="true"></span>
+      <span class="inst" style="left:85.8%;top:2.74%;width:12.13%;height:22.1%;--i:1"><i class="inst-fill" style="width:824.40%;height:452.49%;left:-707.34%;top:-12.40%"></i></span><b class="inst-n" style="left:85.8%;top:2.74%;--i:1">1</b>
+      <span class="inst" style="left:54.88%;top:22.87%;width:3.85%;height:4.57%;--i:2"><i class="inst-fill" style="width:2597.40%;height:2188.18%;left:-1425.45%;top:-500.44%"></i></span><b class="inst-n" style="left:54.88%;top:22.87%;--i:2">2</b>
+      <span class="inst" style="left:47.63%;top:31.55%;width:3.55%;height:4.57%;--i:3"><i class="inst-fill" style="width:2816.90%;height:2188.18%;left:-1341.69%;top:-690.37%"></i></span><b class="inst-n" style="left:47.63%;top:31.55%;--i:3">3</b>
+      <span class="inst" style="left:40.83%;top:38.41%;width:3.7%;height:4.27%;--i:4"><i class="inst-fill" style="width:2702.70%;height:2341.92%;left:-1103.51%;top:-899.53%"></i></span><b class="inst-n" style="left:40.83%;top:38.41%;--i:4">4</b>
+      <span class="inst" style="left:9.62%;top:53.2%;width:3.7%;height:4.73%;--i:5"><i class="inst-fill" style="width:2702.70%;height:2114.16%;left:-260.00%;top:-1124.74%"></i></span><b class="inst-n" style="left:9.62%;top:53.2%;--i:5">5</b>
+      <span class="inst" style="left:41.27%;top:57.01%;width:25.15%;height:28.2%;--i:6"><i class="inst-fill" style="width:397.61%;height:354.61%;left:-164.10%;top:-202.16%"></i></span><b class="inst-n" style="left:41.27%;top:57.01%;--i:6">6</b>
+      <span class="inst" style="left:86.09%;top:81.55%;width:4.88%;height:9.45%;--i:7"><i class="inst-fill" style="width:2049.18%;height:1058.20%;left:-1764.14%;top:-862.96%"></i></span><b class="inst-n" style="left:86.09%;top:81.55%;--i:7">7</b>
+      <span class="inst" style="left:2.51%;top:82.93%;width:10.21%;height:14.94%;--i:8"><i class="inst-fill" style="width:979.43%;height:669.34%;left:-24.58%;top:-555.09%"></i></span><b class="inst-n" style="left:2.51%;top:82.93%;--i:8">8</b>
+      <span class="seg-count" data-seg-count>0 / 8 instances</span>
     </div>
   </div>
-  <div class="viz-foot"><span>YOLOv11 fine-tuned &middot; SAM2</span><span>zero-shot / centroid / grounded</span></div>
+  <div class="viz-foot"><span class="tool-row"><span class="tool">YOLOv11</span><span class="tool"><span class="tico t-meta" style="--src:url(images/tools/meta.svg?v=4)" aria-hidden="true"></span>SAM2</span></span><span>zero-shot / centroid / grounded</span></div>
 </div>
 
   </div>
 </article>
-<article class="project reveal flip" id="gpu">
-  <div class="project-inner">
-
-<div class="project-body">
-  <p class="project-tagline label">Systems for research <span class="dot"></span> Open source</p>
-  <h3><a href="https://github.com/Mo-Moustafa/PROTAX-SSL" target="_blank" rel="noopener noreferrer">PROTAX-GPU v2 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
-  <p class="sub">Making a probabilistic classifier tractable at database scale</p>
-  <p class="desc">Hierarchical probabilistic inference over millions of reference sequences is bounded by sparse similarity computation, not by the model itself. I extended an existing open research codebase into a second version: profiling the bottlenecks, rewriting the hot paths as custom CUDA C++ kernels bound into JAX, and letting XLA fuse the remainder, which is what made the full-scale experiments of the thesis possible at all.</p>
-  <ul class="method">
-    <li>Custom CUDA C++ kernels exposed to JAX through foreign-function bindings.</li>
-    <li>Refactoring and debugging of an inherited research codebase into a maintainable second version.</li>
-    <li>Scaling experiments across a SLURM-managed GPU cluster.</li>
-  </ul>
-  <div class="spacer"></div>
-  <ul class="tags"><li>JAX / XLA</li><li>CUDA C++</li><li>HPC</li><li>Profiling</li></ul>
-</div>
-
-
-<div class="viz">
-  <div class="viz-top"><p class="label label-accent">Training throughput</p><span class="label">SLURM &middot; A100</span></div>
-  <div class="viz-stage" data-bars>
-    <p class="big-stat"><b data-countup="117" data-suffix="&times;">0&times;</b><span>faster end-to-end training after the rewrite</span></p>
-    <div class="bars">
-      <div class="bar-row alt"><span>Base version</span><div class="track"><i data-w="100"></i><b>1.00 &times; time</b></div></div>
-      <div class="bar-row"><span>JAX/XLA + CUDA</span><div class="track"><i data-w="6"></i><b>0.009 &times; time</b></div></div>
-    </div>
-  </div>
-  <div class="viz-foot"><span>Relative wall-clock per epoch</span><span>custom kernels &middot; XLA fusion</span></div>
-</div>
 
   </div>
-</article>
+</section>
+
+<section class="section wrap" id="nlp">
+  <header class="section-head reveal">
+    <div><h2>Natural language processing</h2></div>
+  </header>
+  <p class="section-lede reveal">Retrieval, agents, and clinical text: adapting language models to a domain and putting them to work behind a product or a rubric.</p>
+  <div class="projects" style="margin-top:36px">
+
 <article class="project reveal" id="rank">
   <div class="project-inner">
 
 <div class="project-body">
-  <p class="project-tagline label">Representation learning <span class="dot"></span> Information retrieval</p>
-  <h3>Hybrid retrieval with contrastive encoder adaptation</h3>
-  <p class="sub">Lexical recall, dense semantics, and cross-encoder re-ranking in one pipeline</p>
-  <p class="desc">Lexical scoring retrieves on surface overlap and dense retrieval on learned similarity; each fails where the other holds. I built a staged pipeline that keeps BM25 for recall, adapts a sentence encoder to the domain with task-customised contrastive objectives, and spends cross-encoder capacity only on the shortlist &mdash; including code-mixed Anglo-Arabic queries that no off-the-shelf encoder represented well.</p>
+  <p class="project-tagline label">
+    <a class="orglogo is-botit" href="https://www.botitapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Botit"><img src="images/logos/n/botit.png?v=4" alt="Botit" loading="lazy" width="501" height="400"></a>
+    Representation learning <span class="dot"></span> Information retrieval
+  </p>
+  <h3>Semantic search engine for e-commerce</h3>
+  <p class="sub">A hybrid IR pipeline built with <a href="https://www.botitapp.com/" target="_blank" rel="noopener noreferrer">Botit</a>&rsquo;s AI team</p>
+  <p class="desc">A semantic search engine for e-commerce product data, built as a hybrid pipeline of BM25, S-BERT, and a cross-encoder. Retrieval performance was optimised by fine-tuning with customised loss functions and novel evaluation metrics tailored to the company&rsquo;s catalogue, including the Anglo-Arabic terms its customers actually type.</p>
   <ul class="method">
-    <li>Sentence-encoder fine-tuning on one million domain pairs with customised ranking losses.</li>
-    <li>Cross-encoder re-ranking applied to a shortlist to keep latency bounded.</li>
-    <li>n-gram weighted autocorrection ahead of embedding lookup for noisy, transliterated input.</li>
+    <li>Hybrid IR pipeline: BM25 for lexical recall, S-BERT for dense semantics, cross-encoder for re-ranking.</li>
+    <li>S-BERT fine-tuned on one million domain pairs with data-customised loss functions to capture Anglo-Arabic terms.</li>
+    <li>Embedding-based retrieval with n-gram weighted auto-correction, for low latency at high search quality.</li>
   </ul>
   <div class="metrics">
-    <div class="metric"><b>53 &rarr; 86<small>%</small></b><span>retrieval accuracy</span></div>
+    <div class="metric"><b>53 &rarr; 86<small>%</small></b><span>semantic search accuracy vs. GloVe baseline</span></div>
     <div class="metric"><b>&minus;37<small>%</small></b><span>ranking loss</span></div>
   </div>
   <div class="spacer"></div>
-  <ul class="tags"><li>Contrastive learning</li><li>Sentence encoders</li><li>Cross-encoders</li><li>Hybrid retrieval</li></ul>
+  <ul class="tags"><li>BM25</li><li>S-BERT</li><li>Cross-encoders</li><li>Hybrid retrieval</li></ul>
 </div>
 
 
@@ -284,57 +371,96 @@
     <div class="rank-list">
       <div class="rank-item"><span class="n">1</span><span>Shampoo for dry &amp; damaged hair</span><span class="score">&mdash;</span></div><div class="rank-item"><span class="n">2</span><span>Hair conditioner, dry hair</span><span class="score">&mdash;</span></div><div class="rank-item"><span class="n">3</span><span>Argan hair oil &mdash; dry ends</span><span class="score">&mdash;</span></div><div class="rank-item"><span class="n">4</span><span>Carpet shampoo, 1&nbsp;L</span><span class="score">&mdash;</span></div><div class="rank-item"><span class="n">5</span><span>Dried fruit mix</span><span class="score">&mdash;</span></div><div class="rank-item"><span class="n">6</span><span>Hair dryer, 2200&nbsp;W</span><span class="score">&mdash;</span></div>
     </div>
-    <div class="rank-meter"><span class="label">Top-k accuracy</span><div class="track"><i></i></div><b>53%</b></div>
+    <div class="rank-meter"><span class="label">Reported accuracy</span><div class="track"><i></i></div><b>53%</b></div>
   </div>
+  <div class="viz-foot"><span class="tool-row"><span class="tool">BM25</span><span class="tool"><span class="tico t-hf" style="--src:url(images/tools/huggingface.svg?v=4)" aria-hidden="true"></span>S-BERT</span><span class="tool"><span class="tico t-hf" style="--src:url(images/tools/huggingface.svg?v=4)" aria-hidden="true"></span>Cross-encoder</span></span><span>53% &rarr; 86% end to end</span></div>
 </div>
 
   </div>
 </article>
-<article class="project reveal flip" id="agent">
+<article class="project reveal flip" id="planner">
   <div class="project-inner">
 
 <div class="project-body">
-  <p class="project-tagline label">Language models <span class="dot"></span> Applied systems</p>
-  <h3>Fine-tuned LLMs in a retrieval-grounded agent</h3>
-  <p class="sub">Adapting and grounding generation so answers stay attributable</p>
-  <p class="desc">Ongoing work at the University of Guelph on a research application built around a fine-tuned language model. The methodological interest is in grounding: adapting a model to a narrow domain, giving it retrieval over a vector store rather than relying on parametric memory, and structuring the tool-calling loop so that each answer can be traced to the passages that produced it.</p>
+  <p class="project-tagline label">Multi-agent systems <span class="dot"></span> Applied LLMs</p>
+  <h3><a href="https://github.com/Mo-Moustafa/Study-Planner" target="_blank" rel="noopener noreferrer">Multi-Agent AI Study Planner <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+  <p class="sub">Turning syllabi and textbooks into constraint-optimised study schedules</p>
+  <p class="desc">A multi-agent study planning system built with Google ADK: three specialised agents coordinated by a central orchestrator, serving as an automated exam preparation tool for students. The agents handle PDF retrieval, content analysis, and workload estimation, and between them transform a syllabus and a textbook into a schedule that respects the time a student actually has.</p>
   <ul class="method">
-    <li>Parameter-efficient fine-tuning of open-weight LLMs with PyTorch and Hugging Face.</li>
-    <li>Agent orchestration over retrieval and external tools with LangChain.</li>
-    <li>Embedding storage and similarity search with PostgreSQL and pgvector behind a FastAPI service.</li>
+    <li>Three specialised agents under a central orchestrator, built with Google ADK.</li>
+    <li>Agents for PDF retrieval, content analysis, and workload estimation.</li>
+    <li>Constraint-optimised scheduling over the extracted course material.</li>
   </ul>
   <div class="spacer"></div>
-  <ul class="tags"><li>LLM fine-tuning</li><li>Agents</li><li>Vector search</li><li>RAG</li></ul>
+  <ul class="tags"><li>Google ADK</li><li>Multi-agent orchestration</li><li>LLMs</li><li>Document parsing</li></ul>
 </div>
 
 
 <div class="viz">
-  <div class="viz-top"><p class="label label-accent">Agentic retrieval loop</p><span class="label">LangChain &middot; pgvector</span></div>
-  <div class="viz-stage">
-    <div class="graph">
-      <svg viewBox="0 0 300 160" role="img" aria-label="A query enters a fine-tuned language model, which calls a retriever, a vector store, and external tools before returning a grounded answer.">
-        <path class="edge" d="M66 46 H96"/>
-        <path class="edge live" d="M176 44 C196 44 192 32 212 32"/>
-        <path class="edge live" d="M176 52 C196 52 192 74 212 74"/>
-        <path class="edge live" d="M176 58 C198 58 190 116 212 116"/>
-        <path class="edge" d="M131 72 V112"/>
-        <rect class="node" x="10" y="34" width="56" height="24" rx="7"/>
-        <text x="38" y="49" text-anchor="middle">query</text>
-        <rect class="node core" x="96" y="32" width="80" height="40" rx="9"/>
-        <text x="136" y="49" text-anchor="middle">fine-tuned</text>
-        <text x="136" y="61" text-anchor="middle">LLM agent</text>
-        <rect class="node" x="212" y="20" width="78" height="24" rx="7"/>
-        <text x="251" y="35" text-anchor="middle">retriever</text>
-        <rect class="node" x="212" y="62" width="78" height="24" rx="7"/>
-        <text x="251" y="77" text-anchor="middle">pgvector store</text>
-        <rect class="node" x="212" y="104" width="78" height="24" rx="7"/>
-        <text x="251" y="119" text-anchor="middle">tools / API</text>
-        <rect class="node" x="88" y="112" width="86" height="26" rx="8"/>
-        <text x="131" y="128" text-anchor="middle">grounded answer</text>
-      </svg>
+  <div class="viz-top"><p class="label label-accent">Orchestrator &amp; three agents</p><span class="label">Google ADK</span></div>
+  <div class="viz-stage plan-stage">
+    <div class="plan-in">
+      <b>syllabus.pdf</b><i>+ textbook</i>
+    </div>
+
+    <div class="plan-orch">
+      <span class="tico t-gemini" style="--src:url(images/tools/googlegemini.svg?v=4);--t:17px" aria-hidden="true"></span>
+      <b>Orchestrator</b>
+      <small>Google ADK</small>
+    </div>
+
+    <div class="plan-agents">
+      <div class="agent"><span class="ai">01</span><b>PDF retrieval</b><small>pulls source material</small></div>
+      <div class="agent"><span class="ai">02</span><b>Content analysis</b><small>topics &amp; difficulty</small></div>
+      <div class="agent"><span class="ai">03</span><b>Workload estimate</b><small>hours per topic</small></div>
+    </div>
+
+    <div class="plan-out">
+      <p class="label">Constraint-optimised schedule</p>
+      <div class="plan-grid">
+        <span class="d">M</span><span class="d">T</span><span class="d">W</span><span class="d">T</span><span class="d">F</span><span class="d">S</span><span class="d">S</span>
+        <i style="--l:2"></i><i style="--l:1"></i><i style="--l:3"></i><i style="--l:2"></i><i style="--l:1"></i><i style="--l:0"></i><i style="--l:2"></i>
+        <i style="--l:1"></i><i style="--l:3"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:2"></i><i style="--l:1"></i><i style="--l:0"></i>
+        <i style="--l:3"></i><i style="--l:2"></i><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:0"></i><i style="--l:1"></i>
+      </div>
+      <p class="plan-key"><span><u class="k1"></u>light</span><span><u class="k2"></u>medium</span><span><u class="k3"></u>heavy</span><span><u class="k0"></u>rest</span></p>
     </div>
   </div>
-  <div class="viz-foot"><span>Retrieval-grounded generation</span><span>FastAPI &middot; PostgreSQL + pgvector</span></div>
+  <div class="viz-foot"><span>Automated exam preparation</span><span class="tool-row"><span class="tool"><span class="tico t-gemini" style="--src:url(images/tools/googlegemini.svg?v=4)" aria-hidden="true"></span>Google ADK</span></span></div>
+</div>
+
+  </div>
+</article>
+<article class="project reveal" id="ner">
+  <div class="project-inner">
+
+<div class="project-body">
+  <p class="project-tagline label">NLP <span class="dot"></span> Clinical text</p>
+  <h3><a href="https://github.com/Mo-Moustafa/Scoring-Patient-Notes?tab=readme-ov-file" target="_blank" rel="noopener noreferrer">Scoring patient notes with NER <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></h3>
+  <p class="sub">Automating medical scoring over free-text clinical notes</p>
+  <p class="desc">BERT fine-tuned on clinical notes to automate medical scoring through named entity recognition, improving healthcare data interpretation where the signal is locked inside free-form prose rather than structured fields.</p>
+  <ul class="method">
+    <li>BERT fine-tuned for named entity recognition over clinical note text.</li>
+    <li>Entity spans mapped to scoring rubric items to automate the assessment.</li>
+  </ul>
+  <div class="spacer"></div>
+  <ul class="tags"><li>BERT</li><li>Named entity recognition</li><li>Clinical NLP</li><li>Fine-tuning</li></ul>
+</div>
+
+
+<div class="viz">
+  <div class="viz-top"><p class="label label-accent">Span &rarr; rubric item</p><span class="label">BERT &middot; NER</span></div>
+  <div class="viz-stage">
+    <div class="ner-demo">
+      <p class="ner-text">Patient reports <mark class="e1">shortness of breath</mark> on exertion for <mark class="e2">three weeks</mark>, with <mark class="e3">no chest pain</mark> and no <mark class="e3">syncope</mark>.</p>
+      <ul class="ner-key">
+        <li><i class="k1"></i>symptom</li>
+        <li><i class="k2"></i>duration</li>
+        <li><i class="k3"></i>negated finding</li>
+      </ul>
+    </div>
+  </div>
+  <div class="viz-foot"><span>Illustrative note, not patient data</span><span class="tool-row"><span class="tool"><span class="tico t-hf" style="--src:url(images/tools/huggingface.svg?v=4)" aria-hidden="true"></span>BERT</span><span class="tool"><span class="tico t-pytorch" style="--src:url(images/tools/pytorch.svg?v=4)" aria-hidden="true"></span>PyTorch</span></span></div>
 </div>
 
   </div>
@@ -351,6 +477,6 @@
     <a href="https://github.com/Mo-Moustafa" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </footer>
-<script src="main.js" defer></script>
+<script src="main.js?v=12" defer></script>
 </body>
 </html>

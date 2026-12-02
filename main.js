@@ -172,6 +172,41 @@
     onFirstView(box, run);
   });
 
+  /* ---------- instance segmentation: resolve one specimen at a time ---------- */
+  document.querySelectorAll('[data-seg]').forEach(function (box) {
+    var insts = Array.prototype.slice.call(box.querySelectorAll('.inst'));
+    var nums  = Array.prototype.slice.call(box.querySelectorAll('.inst-n'));
+    var out = box.querySelector('[data-seg-count]');
+    var total = insts.length;
+    var timers = [];
+    function label(n) { if (out) out.textContent = n + ' / ' + total + ' instances'; }
+    function run() {
+      timers.forEach(clearTimeout); timers = [];
+      insts.forEach(function (el) { el.classList.remove('on'); });
+      nums.forEach(function (el) { el.classList.remove('on'); });
+      box.classList.remove('running');
+      label(0);
+      if (reduced) {
+        insts.forEach(function (el) { el.classList.add('on'); });
+        nums.forEach(function (el) { el.classList.add('on'); });
+        label(total);
+        return;
+      }
+      /* force a reflow so the restart actually replays the sweep */
+      void box.offsetWidth;
+      box.classList.add('running');
+      insts.forEach(function (el, i) {
+        timers.push(setTimeout(function () {
+          el.classList.add('on');
+          if (nums[i]) nums[i].classList.add('on');
+          label(i + 1);
+        }, 560 + i * 230));
+      });
+    }
+    onFirstView(box, run);
+    box.addEventListener('click', run);
+  });
+
   /* ---------- before / after wipe ---------- */
   document.querySelectorAll('[data-wipe]').forEach(function (box) {
     var top = box.querySelector('.wipe-top');
@@ -262,7 +297,7 @@
     var items = Array.prototype.slice.call(list.children);
     var stages = {
       lexical: { order: [3, 0, 4, 1, 5, 2], hits: [1], acc: 53, scores: ['7.4', '6.1', '5.8', '4.9', '3.3', '2.7'] },
-      dense: { order: [0, 3, 1, 5, 2, 4], hits: [0, 2], acc: 74, scores: ['.88', '.81', '.76', '.69', '.61', '.55'] },
+      dense: { order: [0, 3, 1, 5, 2, 4], hits: [0, 2], acc: null, scores: ['.88', '.81', '.76', '.69', '.61', '.55'] },
       rerank: { order: [0, 1, 2, 3, 5, 4], hits: [0, 1, 2], acc: 86, scores: ['.96', '.93', '.90', '.72', '.58', '.41'] }
     };
     var meter = box.querySelector('.rank-meter .track i');
@@ -291,8 +326,12 @@
           });
         });
       }
-      if (meter) meter.style.width = st.acc + '%';
-      if (meterVal) meterVal.textContent = st.acc + '%';
+      /* only the BM25 baseline and the final re-ranked pipeline have a reported
+         figure (53% -> 86%); the intermediate stage is left unquantified. */
+      var mbox = box.querySelector('.rank-meter');
+      if (mbox) mbox.classList.toggle('unknown', st.acc == null);
+      if (meter) meter.style.width = (st.acc == null ? 0 : st.acc) + '%';
+      if (meterVal) meterVal.textContent = (st.acc == null ? 'not reported' : st.acc + '%');
     }
     var buttons = box.querySelectorAll('.seg-ctrl button');
     buttons.forEach(function (b) {

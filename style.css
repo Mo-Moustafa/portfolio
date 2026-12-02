@@ -647,3 +647,277 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
   display:flex;align-items:center;gap:12px}
 .subhead::after{content:"";flex:1;height:1px;background:var(--line)}
 .affil-grid,.award-row{margin-bottom:56px}
+
+/* ---------- caption: judge note (replaces fabricated judge scores) ---------- */
+.judge-note{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)}
+.judge-note p{margin:0}
+.judge-note ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.judge-note li{font:.68rem var(--mono);color:var(--ink-2);border:1px solid var(--line);
+  border-radius:100px;padding:4px 10px;background:var(--surface)}
+
+/* ---------- NER demo ---------- */
+.ner-demo{display:flex;flex-direction:column;gap:16px;justify-content:center;height:100%}
+.ner-text{margin:0;font-size:.95rem;line-height:2.1;color:var(--ink-2)}
+.ner-text mark{background:var(--mk,var(--accent-soft));padding:3px 7px;border-radius:6px;
+  color:var(--ink);box-shadow:inset 0 -2px 0 var(--mk-line,var(--accent))}
+.ner-text .e1{--mk:var(--accent-soft);--mk-line:var(--accent)}
+.ner-text .e2{--mk:var(--amber-soft);--mk-line:var(--amber)}
+.ner-text .e3{--mk:color-mix(in srgb,var(--muted) 16%,transparent);--mk-line:var(--muted)}
+.ner-key{display:flex;flex-wrap:wrap;gap:14px;list-style:none;margin:0;padding:0}
+.ner-key li{display:flex;align-items:center;gap:7px;font:.68rem var(--mono);color:var(--muted)}
+.ner-key i{width:11px;height:11px;border-radius:3px;flex:none}
+.ner-key .k1{background:var(--accent-soft);border:1px solid var(--accent)}
+.ner-key .k2{background:var(--amber-soft);border:1px solid var(--amber)}
+.ner-key .k3{background:color-mix(in srgb,var(--muted) 18%,transparent);border:1px solid var(--muted)}
+
+/* ---------- retrieval meter: unmeasured intermediate stage ---------- */
+.rank-meter.unknown .track{opacity:.25}
+.rank-meter.unknown b{color:var(--muted);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em}
+
+/* ============================================================
+   Organisation logos
+
+   All artwork in images/logos/n/ is optically normalised: each file
+   is 400px tall, with the mark scaled so that every logo carries the
+   same visual weight at a given CSS height, whatever its aspect
+   ratio. That means ONE height per context and no per-logo tweaks.
+
+   .orglogo.bare  official artwork that supplies its own colour;
+                  shown straight on the page, light/dark variants
+                  swapping with the theme (.lg-light / .lg-dark).
+   .orglogo       single-variant artwork, set on a light plate so the
+                  brand colours stay legible in both themes.
+                  .is-dark / .is-botit give reverse artwork the dark
+                  plate it was drawn for.
+   ============================================================ */
+.orglogo{
+  --logo-h:50px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 7px;
+  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+.orglogo img{height:var(--logo-h);width:auto;max-width:100%;object-fit:contain;display:block}
+.orglogo.is-dark{background:#1d2733;border-color:#1d2733}
+.orglogo.is-botit{background:#f12535;border-color:#f12535}
+:root[data-theme="dark"] .orglogo:not(.bare){border-color:#2c323d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .orglogo:not(.bare){border-color:#2c323d}}
+a.orglogo:hover{transform:translateY(-2px);box-shadow:var(--shadow);
+  border-color:color-mix(in srgb,var(--accent) 34%,var(--line))}
+
+.orglogo.bare{background:none;border-color:transparent;padding:0;border-radius:0}
+a.orglogo.bare:hover{box-shadow:none;border-color:transparent;transform:translateY(-2px);opacity:.72}
+
+/* light / dark artwork swap (scoped so it outranks `.orglogo img`) */
+.orglogo img.lg-light{display:block}
+.orglogo img.lg-dark{display:none}
+:root[data-theme="dark"] .orglogo img.lg-light{display:none}
+:root[data-theme="dark"] .orglogo img.lg-dark{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .orglogo img.lg-light{display:none}
+  :root:not([data-theme="light"]) .orglogo img.lg-dark{display:block}
+}
+
+/* text chip for organisations with no logo asset */
+.orgchip{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  height:40px;padding:0 13px;border:1px solid var(--line);border-radius:8px;
+  background:var(--surface-2);text-align:center;
+  font:600 .74rem/1.22 var(--display);letter-spacing:.01em;color:var(--ink-2);
+  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease, color .25s ease;
+}
+a.orgchip:hover{transform:translateY(-2px);box-shadow:var(--shadow);
+  border-color:color-mix(in srgb,var(--accent) 34%,var(--line));color:var(--accent)}
+
+/* ---- one height per context ---- */
+.org-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.org-row .org-cap{font:500 .66rem/1.4 var(--mono);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-right:2px;flex:none}
+.org-row .orglogo{--logo-h:52px}
+
+.project-tagline{row-gap:10px}
+.project-tagline .orglogo{--logo-h:46px}
+.project-tagline .orgchip{height:30px;padding:0 10px;font-size:.66rem}
+
+.tl-main .tl-org{display:flex;align-items:center;gap:11px;flex-wrap:wrap;row-gap:8px}
+.tl-main .tl-org .orglogo{--logo-h:48px}
+.tl-main .tl-org span{color:var(--accent)}
+
+.affil-card .affil-logo{display:flex;align-items:center;min-height:62px;max-width:100%}
+.affil-card .affil-logo .orglogo{--logo-h:68px;max-width:100%}
+.affil-card .affil-logo .orgchip{height:46px;font-size:.78rem}
+
+.award{grid-template-columns:auto 1fr auto;gap:20px}
+.award .orglogo{--logo-h:62px}
+
+.activity-panel li{grid-template-columns:96px 1fr;gap:16px}
+.activity-panel .act-logo{width:96px;justify-content:center;--logo-h:52px}
+.activity-panel .act-n{justify-self:center;grid-column:1}
+.activity-panel .act-slot{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:96px;height:44px;border:1px dashed var(--line);border-radius:8px;
+  background:var(--surface-2);font:600 .6rem var(--mono);letter-spacing:.07em;color:var(--muted);
+}
+
+/* logos tucked under the contact list, in the portrait column */
+/* stacked under the contact list, centred in the column */
+.portrait-orgs{
+  margin:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:22px;
+}
+.portrait-orgs .orglogo{width:68%;justify-content:center}
+.portrait-orgs .orglogo img{width:100%;height:auto;max-width:100%}
+@media (max-width:980px){.portrait-orgs .orglogo{width:48%}}
+@media (max-width:620px){.portrait-orgs .orglogo{width:62%}}
+
+/* teaching rows carry no side column */
+.teaching .tl-item{grid-template-columns:150px 1fr}
+
+@media (max-width:620px){
+  .activity-panel li{grid-template-columns:78px 1fr;gap:12px}
+  .activity-panel .act-logo{width:78px;--logo-h:42px}
+  .activity-panel .act-slot{width:78px;height:38px;font-size:.54rem}
+  .award{grid-template-columns:auto 1fr;gap:14px}
+  .award .orglogo{--logo-h:50px}
+  .award .when{grid-column:2}
+  .org-row{gap:10px}
+  .affil-card .affil-logo .orglogo{--logo-h:56px}
+  .teaching .tl-item{grid-template-columns:1fr}
+}
+
+/* ---------- instance segmentation: boxes resolve one specimen at a time ---------- */
+.seg-stage{position:relative;width:100%;border-radius:11px;overflow:hidden;
+  border:1px solid var(--line);background:#fff}
+.seg-plate{width:100%;height:auto;display:block}
+
+/* the detector pass sweeping down the plate */
+.seg-sweep{position:absolute;left:0;right:0;top:0;height:14%;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--accent) 30%,transparent),transparent)}
+[data-seg].running .seg-sweep{opacity:1;animation:segSweep 2.4s cubic-bezier(.4,0,.5,1) forwards}
+@keyframes segSweep{0%{transform:translateY(-120%)}100%{transform:translateY(780%)}}
+
+/* each box clips a full-plate mask overlay down to its own instance */
+.inst{position:absolute;pointer-events:none;overflow:hidden;opacity:0;transform:scale(.78);
+  border:1.5px solid var(--accent);border-radius:4px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);
+  transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.inst.on{opacity:1;transform:scale(1)}
+.inst-fill{position:absolute;display:block;
+  background:url(images/segmentation-mask-clean.png?v=4) 0 0/100% 100% no-repeat;opacity:.78}
+.inst-n{position:absolute;pointer-events:none;opacity:0;
+  margin:-10px 0 0 -10px;min-width:16px;height:16px;padding:0 4px;
+  display:grid;place-items:center;border-radius:5px;
+  background:var(--accent);color:#fff;font:600 .55rem/1 var(--mono);
+  transition:opacity .3s ease .06s}
+.inst-n.on{opacity:1}
+.seg-stage .seg-count{position:absolute;left:auto;top:auto;right:10px;bottom:10px;z-index:2;
+  backdrop-filter:none;font:500 .6rem var(--mono);
+  letter-spacing:.1em;color:#fff;background:rgba(14,16,20,.72);
+  padding:5px 10px;border-radius:100px}
+@media (prefers-reduced-motion:reduce){
+  .inst,.inst-n{transition:none}
+  [data-seg].running .seg-sweep{animation:none;opacity:0}
+}
+
+/* ============================================================
+   Tool marks inside visuals
+   Monochrome brand glyphs (Simple Icons, CC0) painted with
+   mask + background-color, so each can carry its brand colour
+   and still be re-tinted where a dark background needs it.
+   ============================================================ */
+.tico{
+  display:inline-block;flex:none;width:var(--t,15px);height:var(--t,15px);
+  background-color:var(--tc,currentColor);
+  -webkit-mask:var(--src) center/contain no-repeat;
+          mask:var(--src) center/contain no-repeat;
+}
+.t-python{--tc:#3776AB}
+.t-r{--tc:#276DC3}
+.t-perl{--tc:#39457E}
+.t-jupyter{--tc:#F37626}
+.t-pytorch{--tc:#EE4C2C}
+.t-hf{--tc:#FF9D00}
+.t-nvidia{--tc:#76B900}
+.t-gemini{--tc:#8E75B2}
+.t-google{--tc:#4285F4}
+.t-openai{--tc:#0f8a6d}
+.t-meta{--tc:#0081FB}
+.t-colab{--tc:#F9AB00}
+.t-langchain{--tc:#1C7D6E}
+/* the darkest marks need lifting against the dark theme */
+:root[data-theme="dark"] .t-perl{--tc:#8fa0e0}
+:root[data-theme="dark"] .t-python{--tc:#6CA8DC}
+:root[data-theme="dark"] .t-langchain{--tc:#3FC0AA}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .t-perl{--tc:#8fa0e0}
+  :root:not([data-theme="light"]) .t-python{--tc:#6CA8DC}
+  :root:not([data-theme="light"]) .t-langchain{--tc:#3FC0AA}
+}
+
+/* a tool pill: glyph + name, used inside diagram components */
+.tool{display:inline-flex;align-items:center;gap:6px;flex:none;
+  font:500 .62rem/1 var(--mono);letter-spacing:.02em;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:100px;padding:4px 9px 4px 7px;background:var(--surface)}
+.tool img{height:13px;width:auto;display:block}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* a bare glyph+label with no pill, for tight spots */
+.tool-bare{display:inline-flex;align-items:center;gap:5px;
+  font:500 .6rem/1 var(--mono);color:var(--muted)}
+
+/* ---------- PROTAX tutorial: a static port, R/Perl -> Python notebook ---------- */
+.port-stage{justify-content:center;gap:20px}
+.port{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.port-side{text-align:center;padding:20px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.port-side.to{border-color:color-mix(in srgb,var(--accent) 34%,var(--line));
+  background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.port-side .label{margin:0 0 14px}
+.port-marks{display:flex;align-items:center;justify-content:center;gap:16px}
+.port-note{margin:14px 0 0;font:.7rem/1.5 var(--sans);color:var(--muted)}
+.port-arrow{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent)}
+.port-arrow svg{width:56px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.port-arrow span{font:500 .56rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.port-foot{margin:0;display:flex;justify-content:center}
+@media (max-width:760px){
+  .port{grid-template-columns:1fr}
+  .port-arrow svg{transform:rotate(90deg);width:32px}
+}
+
+/* ---------- Study planner ---------- */
+.plan-stage{justify-content:center;gap:12px}
+.plan-in{display:flex;align-items:center;gap:8px;align-self:center;
+  padding:7px 14px;border:1px dashed var(--line);border-radius:100px;background:var(--surface-2)}
+.plan-in b{font:600 .72rem var(--mono);color:var(--ink-2)}
+.plan-in i{font:.66rem var(--mono);color:var(--muted);font-style:normal}
+.plan-orch{display:flex;align-items:center;justify-content:center;gap:9px;align-self:center;
+  padding:11px 20px;border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 12%,transparent)}
+.plan-orch b{font:700 .9rem var(--display);letter-spacing:-.02em;color:var(--ink)}
+.plan-orch small{font:.6rem var(--mono);color:var(--accent);letter-spacing:.06em}
+.plan-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative;margin-top:16px}
+/* a single stem from the orchestrator down into the agent row */
+.plan-agents::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:16px;
+  background:var(--line)}
+.agent{position:relative}
+.agent::before{content:"";position:absolute;left:50%;top:-8px;width:5px;height:5px;border-radius:50%;
+  transform:translateX(-50%);background:var(--accent);opacity:.5}
+.agent{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.agent .ai{font:600 .56rem var(--mono);color:var(--accent);letter-spacing:.1em}
+.agent b{display:block;margin-top:5px;font:600 .76rem var(--display);letter-spacing:-.02em;color:var(--ink)}
+.agent small{display:block;margin-top:3px;font:.62rem/1.4 var(--sans);color:var(--muted)}
+.plan-out{margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.plan-out .label{margin:0 0 10px}
+.plan-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.plan-grid .d{font:500 .56rem var(--mono);color:var(--muted);text-align:center;margin-bottom:2px}
+.plan-grid i{height:15px;border-radius:4px;background:var(--line-2);border:1px solid var(--line)}
+.plan-grid i[style*="--l:1"]{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-color:transparent}
+.plan-grid i[style*="--l:2"]{background:color-mix(in srgb,var(--accent) 48%,var(--surface));border-color:transparent}
+.plan-grid i[style*="--l:3"]{background:var(--accent);border-color:transparent}
+.plan-key{display:flex;flex-wrap:wrap;gap:12px;margin:11px 0 0}
+.plan-key span{display:inline-flex;align-items:center;gap:5px;font:.58rem var(--mono);color:var(--muted)}
+.plan-key u{width:10px;height:10px;border-radius:3px;text-decoration:none}
+.plan-key .k0{background:var(--line-2);border:1px solid var(--line)}
+.plan-key .k1{background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
+.plan-key .k2{background:color-mix(in srgb,var(--accent) 48%,var(--surface))}
+.plan-key .k3{background:var(--accent)}
+@media (max-width:620px){.plan-agents{grid-template-columns:1fr}.plan-agents::before{display:none}}
